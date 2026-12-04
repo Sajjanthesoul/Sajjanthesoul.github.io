@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: toolora-video-api
+    runtime: docker
+    plan: free
+    rootDir: tools/video-api
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ORIGIN
+        value: https://sajjanthesoul.github.io
