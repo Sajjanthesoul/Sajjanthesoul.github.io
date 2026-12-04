@@ -1,43 +1,29 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090b13">
-<title>Toolora Creative Studio</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b12">
+<meta name="robots" content="noindex,follow">
+<title>Toolora Image Studio</title>
+<meta http-equiv="refresh" content="0;url=media-studio.html">
+<link rel="canonical" href="https://sajjanthesoul.github.io/tools/media-studio.html">
 <style>
-:root{color-scheme:dark;--bg:#090b13;--panel:#111827;--line:#293248;--muted:#9aa5ba;--text:#f4f6fb;--purple:#9b8cff;--cyan:#65e4dc}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -15%,#30265b 0,transparent 38%),var(--bg);color:var(--text);font:14px Inter,system-ui,sans-serif}.top{height:68px;border-bottom:1px solid #ffffff18;display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;background:#090b13e8;backdrop-filter:blur(16px);z-index:5}.logo{font-size:22px;font-weight:850;color:white;text-decoration:none;letter-spacing:-1px}.logo b{color:var(--purple)}a{color:var(--cyan)}.wrap{max-width:1500px;margin:auto;padding:28px}.eyebrow{font:11px monospace;letter-spacing:1.5px;color:var(--cyan)}h1{font-size:clamp(32px,5vw,54px);letter-spacing:-2px;margin:10px 0}p{color:var(--muted);line-height:1.6}.notice{background:#171e2d;border:1px solid var(--line);padding:13px 15px;border-radius:12px;margin:20px 0}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tabs button,.action{border:1px solid var(--line);background:#111827;color:var(--text);padding:11px 15px;border-radius:10px;cursor:pointer;font-weight:650}.tabs button.active{background:linear-gradient(110deg,#9b8cff,#65e4dc);color:#080b13;border-color:transparent}.framebox{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#0e1420}.framehead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 15px;border-bottom:1px solid var(--line)}.framehead strong{font-size:15px}.framehead small{color:var(--muted)}iframe{display:block;width:100%;height:calc(100vh - 240px);min-height:560px;border:0;background:white}.fallback{padding:32px}.actions{display:flex;gap:10px;flex-wrap:wrap}.action{display:inline-block;text-decoration:none}.action.primary{background:linear-gradient(110deg,#9b8cff,#65e4dc);color:#080b13;border:0}.foot{font-size:12px;margin-top:18px}.hidden{display:none!important}@media(max-width:700px){.top{padding:0 14px}.wrap{padding:18px 13px}.framehead{align-items:flex-start;flex-direction:column}iframe{height:72vh;min-height:480px}}
+:root{color-scheme:dark;background:#090b12;color:#f3f5fb;font:15px system-ui,sans-serif}
+body{min-height:100vh;margin:0;display:grid;place-items:center;padding:24px;box-sizing:border-box}
+main{max-width:560px;text-align:center;padding:36px;border:1px solid #273143;border-radius:22px;background:#111621}
+.brand{font-size:24px;font-weight:850;letter-spacing:-1px}.brand span{color:#a99aff}
+p{color:#aab4c7;line-height:1.7}
+a{display:inline-block;margin-top:12px;padding:13px 20px;border-radius:10px;background:linear-gradient(110deg,#a99aff,#6de2d5);color:#090b12;text-decoration:none;font-weight:800}
 </style>
 </head>
 <body>
-<header class="top"><a class="logo" href="./">toolora<b>.</b></a><a href="./">← Back to Toolora</a></header>
-<main class="wrap">
-<div class="eyebrow">TOOLORA / CREATIVE WORKSPACE</div>
-<h1>Image &amp; video studio</h1>
-<p>Use selected open-source creative applications inside one Toolora workspace. Your editing files are handled by the editor you choose; this wrapper does not upload them to Toolora.</p>
-<div class="notice"><b>Integration note:</b> The editors below are loaded from their maintainers' hosted services inside this workspace. This is an embedded integration, not a claim that their source code has been copied into Toolora. If a provider blocks embedding, use “Open separately”. Toolora BYOK keys are not forwarded into third-party frames.</div>
-<div class="tabs" role="tablist" aria-label="Creative applications">
-<button class="active" data-app="paint">Paint Studio</button>
-<button data-app="fastedit">FastEdit</button>
-<button data-app="reframe">Reframe</button>
-<button data-app="marketify">Design + Video</button>
-<button data-app="aether">Aether Edits</button>
-</div>
-<section class="framebox" id="livePanel">
-<div class="framehead"><div><strong id="appTitle">Paint Studio</strong><br><small id="appDesc">Layer-based image editing, masks, retouching and PSD workflows.</small></div><div class="actions"><a class="action" id="sourceLink" href="https://github.com/RobertLib/paint" target="_blank" rel="noopener noreferrer">Source</a><a class="action primary" id="openLink" href="https://robertlib.github.io/paint/" target="_blank" rel="noopener noreferrer">Open separately ↗</a></div></div>
-<iframe id="editorFrame" title="Toolora embedded creative editor" src="https://robertlib.github.io/paint/" allow="clipboard-read; clipboard-write; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-</section>
-<section class="framebox hidden" id="aetherPanel"><div class="fallback"><div class="eyebrow">SOURCE-ONLY · NOT EMBEDDED YET</div><h2>Aether Edits</h2><p>This project currently has no verified hosted editor URL in its repository metadata, and its repository does not expose a licence file. I have not copied or redistributed its code. It can be reconsidered after the maintainer confirms the licence and we can build and host a compliant copy.</p><div class="actions"><a class="action primary" href="https://github.com/wleeaf/Aether-Edits" target="_blank" rel="noopener noreferrer">Inspect source ↗</a></div></div></section>
-<p class="foot">Open-source credits: Paint Studio (MIT), FastEdit (MIT), Reframe (MIT), Marketifyall Design Editor (MIT). Aether Edits is listed for evaluation only; no licence file was found in the repository inspection. Keep each project's copyright and licence notices with any future redistributed build.</p>
+<main>
+<div class="brand">toolora<span>.</span></div>
+<h1>Opening your Image Studio</h1>
+<p>Taking you to Toolora's native image editor. Your work stays in your browser.</p>
+<a href="media-studio.html">Open Toolora Image Studio</a>
 </main>
-<script>
-const apps={
-paint:{title:"Paint Studio",desc:"Layer-based image editing, masks, retouching and PSD workflows.",url:"https://robertlib.github.io/paint/",source:"https://github.com/RobertLib/paint"},
-fastedit:{title:"FastEdit",desc:"Browser image and animation editor: convert, compress, crop, batch-process and remove backgrounds.",url:"https://fastedit.net/",source:"https://github.com/Orcaryn/fastedit"},
-reframe:{title:"Reframe",desc:"Trim, resize, rotate, speed controls, overlays, audio and browser video export.",url:"https://reframe-os.netlify.app/",source:"https://github.com/reframe-oss/reframe"},
-marketify:{title:"Marketifyall Design Editor",desc:"Design canvas, templates, image tools and multi-track video timeline. Official embed mode.",url:"https://design.marketifyall.com/embed?embed=true&callback=true",source:"https://github.com/Aadilhassan/Marketifyall-design-Editor"}
-};
-const frame=document.getElementById("editorFrame"),title=document.getElementById("appTitle"),desc=document.getElementById("appDesc"),source=document.getElementById("sourceLink"),open=document.getElementById("openLink"),live=document.getElementById("livePanel"),aether=document.getElementById("aetherPanel");
-function selectApp(id){document.querySelectorAll("[data-app]").forEach(b=>b.classList.toggle("active",b.dataset.app===id));if(id==="aether"){live.classList.add("hidden");aether.classList.remove("hidden");return;}const a=apps[id];aether.classList.add("hidden");live.classList.remove("hidden");title.textContent=a.title;desc.textContent=a.desc;source.href=a.source;open.href=a.url;frame.src=a.url;}
-document.querySelectorAll("[data-app]").forEach(b=>b.addEventListener("click",()=>selectApp(b.dataset.app)));\nconst requestedApp=new URLSearchParams(location.search).get("app");if(requestedApp)selectApp(requestedApp);
-</script>
-</body></html>
+<script>location.replace(new URL("media-studio.html",location.href).href);</script>
+</body>
+</html>
