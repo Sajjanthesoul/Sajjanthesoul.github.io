@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /tools/blog/write.html
+
+Sitemap: https://sajjanthesoul.github.io/sitemap.xml
