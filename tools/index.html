@@ -105,7 +105,7 @@ if(["escape","base64","sql","regex","word","subtitles","keywords","hashtags","ad
 if(id==="ai")return `<div class="workarea"><div>
 <div class="field"><label>AI task</label><select id="aiTask"><option value="write">Write content</option><option value="ideas">Generate ideas</option><option value="summarize">Summarize text</option><option value="rewrite">Rewrite and improve</option><option value="code">Coding assistant</option></select></div>
 <div class="field"><label>Prompt / content</label><textarea id="aiPrompt" placeholder="Describe what you want the AI to do..."></textarea></div>
-<button class="btn" id="runAI">Generate with AI</button> <button class="btn ghost" id="signInPuter">Sign in to Puter</button><p class="notice" id="aiStatus">Sign in with your Puter account to use supported AI models. Usage is subject to Puter account limits and terms.</p></div>
+<button class="btn" id="runAI">Generate with AI</button><p class="notice" id="aiStatus">No API key or separate Puter sign-in step. Click Generate to start. Usage and availability depend on Puter.</p></div>
 <div><div class="field"><label>AI output</label><div class="output" id="aiOutput">Your generated result will appear here.</div></div><button class="btn ghost" id="copyAI">Copy result</button></div></div>`;
 if(id==="palette")return `<div class="field"><label>Base color</label><input id="color" type="color" value="#8274e8"></div><button class="btn" id="run">Generate palette</button><div class="output" id="output"></div>`;
 if(id==="pdf-merge")return `<div class="field"><label>Choose PDF files (select at least two)</label><input id="files" type="file" accept="application/pdf" multiple></div><button class="btn" id="run">Merge PDFs</button><div class="output" id="output">Files are processed locally. PDF-lib loads from a public CDN.</div>`;
@@ -118,25 +118,26 @@ function wire(id){const $=x=>document.getElementById(x);const out=()=> $("output
 if(id==="json"){$("formatJson").onclick=()=>{try{out().textContent=JSON.stringify(JSON.parse(val()),null,2)}catch(e){out().textContent="Invalid JSON: "+e.message}};$("minifyJson").onclick=()=>{try{out().textContent=JSON.stringify(JSON.parse(val()))}catch(e){out().textContent="Invalid JSON: "+e.message}};}
 if(["escape","base64","sql","regex","word","subtitles","keywords","hashtags","adcopy","productcopy","diff","seo-snippet","meta"].includes(id)){$("run").onclick=()=>{let s=val(),r="";if(id==="escape")r=s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));if(id==="base64"){try{r=btoa(unescape(encodeURIComponent(s)))}catch(e){r="Unable to encode"}}if(id==="sql")r=s.replace(/\s+/g," ").replace(/\b(SELECT|FROM|WHERE|JOIN|LEFT JOIN|RIGHT JOIN|INNER JOIN|ON|GROUP BY|ORDER BY|LIMIT|INSERT INTO|VALUES|UPDATE|SET|DELETE)\b/gi,"\n$1").trim();if(id==="regex"){try{let re=new RegExp($("pattern").value,"g");r=[...s.matchAll(re)].map(m=>m[0]).join("\n")||"No matches"}catch(e){r="Regex error: "+e.message}}if(id==="word")r=`Words: ${(s.trim().match(/\S+/g)||[]).length}\nCharacters: ${s.length}\nCharacters (no spaces): ${s.replace(/\s/g,"").length}\nEstimated reading time: ${Math.max(1,Math.ceil(s.trim().split(/\s+/).filter(Boolean).length/200))} min`;if(id==="subtitles")r=s.split(/\n/).map((line,i)=>line.trim()?line:"").filter(Boolean).join("\n");if(id==="keywords")r=s.split(/\n/).map(x=>x.trim()).filter(Boolean).reduce((a,k)=>{let key=k.split(/\s+/).slice(0,2).join(" ");(a[key]??=[]).push(k);return a},{}),r=JSON.stringify(r,null,2);if(id==="hashtags")r=s.toLowerCase().match(/[a-z0-9]+/g)?.slice(0,15).map(x=>"#"+x).join(" ")||"";if(id==="adcopy")r=`HEADLINE\nMeet your new favourite.\n\nBODY\nDiscover ${s}. Designed to make your day easier.\n\nCTA\nExplore it today.`;if(id==="productcopy")r=`PRODUCT TITLE\n${s.split(/\n/)[0]}\n\nDESCRIPTION\nA thoughtfully presented product for your everyday needs. ${s}\n\nFEATURES\n• Practical design\n• Easy to use\n• Made for everyday use\n\nNote: Review all claims before publishing.`;if(id==="diff")r=diffText(s,$("second").value);if(id==="seo-snippet")r=`SEARCH PREVIEW\n${s}\n${$("second").value}\n\nTitle characters: ${s.length}\nDescription characters: ${$("second").value.length}`;if(id==="meta"){r=`<title>${s}</title>\n<meta name="description" content="${s}">\n<meta property="og:title" content="${s}">\n<meta property="og:description" content="${s}">`;};out().textContent=r;};}
 if(id==="ai"){
- const status=$("aiStatus"),run=$("runAI"),signIn=$("signInPuter");
- const ready=()=>!!(window.puter&&puter.ai&&puter.auth);
- const signedIn=()=>{try{return ready()&&puter.auth.isSignedIn()}catch(e){return false}};
- signIn.onclick=async()=>{if(!ready()){status.textContent="Puter.js is still loading. Please try again.";return;}try{await puter.auth.signIn();status.textContent="Signed in to Puter. You can generate now.";}catch(e){status.textContent="Puter sign-in was not completed: "+e.message;}};
+ const status=$("aiStatus"),run=$("runAI");
+ const ready=()=>!!(window.puter&&puter.ai&&typeof puter.ai.chat==="function");
  run.onclick=async()=>{
-  const prompt=$("aiPrompt").value.trim();if(!prompt)return alert("Enter a prompt first.");
-  if(!ready()){status.textContent="Puter.js could not load. Check your connection and refresh.";return;}
-  run.disabled=true;$("aiOutput").textContent="Preparing your AI request...";
+  const prompt=$("aiPrompt").value.trim();
+  if(!prompt)return alert("Enter a prompt first.");
+  if(!ready()){status.textContent="Puter AI is still loading or could not be reached. Refresh and try again.";return;}
+  run.disabled=true;
+  $("aiOutput").textContent="Generating...";
+  status.textContent="Sending your request to the AI service...";
   try{
-   if(!signedIn()){status.textContent="Please sign in to your Puter account first.";await puter.auth.signIn();}
    const task=$("aiTask").value;
    const system={write:"You are a professional writing assistant. Produce polished, useful content.",ideas:"You are a creative strategist. Generate original, practical ideas.",summarize:"Summarize the supplied content accurately and preserve key facts.",rewrite:"Rewrite the supplied content for clarity, grammar and impact while preserving meaning.",code:"You are an experienced software engineering assistant. Provide secure, correct code and explain assumptions."}[task];
-   $("aiOutput").textContent="Generating...";
    const response=await puter.ai.chat(system+"\n\nUser request:\n"+prompt,{model:"gemini-2.5-flash"});
    const answer=typeof response==="string"?response:(response?.message?.content??response?.text??JSON.stringify(response));
    $("aiOutput").textContent=answer||"No text returned.";
-   status.textContent="Completed through Puter. Your account allowance and Puter terms apply.";
-  }catch(e){$("aiOutput").textContent="Request failed: "+(e?.message||String(e));status.textContent="Check your Puter sign-in, account allowance and model availability.";}
-  finally{run.disabled=false;}
+   status.textContent="Request completed. Availability and usage limits are managed by Puter.";
+  }catch(e){
+   $("aiOutput").textContent="Request failed: "+(e?.message||String(e));
+   status.textContent="The AI provider may require account verification, have a temporary issue, or have reached a usage limit.";
+  }finally{run.disabled=false;}
  };
  $("copyAI").onclick=()=>navigator.clipboard.writeText($("aiOutput").textContent);
 }
