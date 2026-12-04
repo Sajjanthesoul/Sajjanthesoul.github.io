@@ -18,23 +18,21 @@
    - A shell that cannot be cached completely fails the install: the worker
      before keeps running with its complete cache, and the next visit retries. */
 
-const CACHE = "paint-studio-v7";
+const CACHE = "toolora-image-studio-v1";
 /**
  * Every version of CACHE starts with this. Cache Storage belongs to the
  * origin, and robertlib.github.io is shared by all of the account's project
  * sites: only this app's own old caches may ever be deleted.
  */
-const CACHE_PREFIX = "paint-studio-";
+const CACHE_PREFIX = "toolora-image-studio-";
 const NAV_TIMEOUT = 4000;
 
 const SHELL = [
   "./",
-  "./cs/",
   "./editor/",
   "./css/tokens.css",
   "./css/layout.css",
   "./css/components.css",
-  "./css/site.css",
   "./js/main.js",
   "./js/i18n.js",
   "./js/lang/cs.js",
@@ -56,7 +54,6 @@ const SHELL = [
   "./js/track.js",
   "./js/psd.js",
   "./js/heic.js",
-  "./js/site.js",
   "./manifest.json",
   "./favicon.svg",
 ];
