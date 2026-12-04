@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090b13">
-<meta name="description" content="Trim video clips online with Toolora Video Trimmer. Set start and end times, preview your clip and export an MP4 locally in your browser.">
+<meta name="description" content="Trim video clips online with Toolora Video Trimmer. Set start and end times, preview your clip and export a WebM locally in your browser.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://sajjanthesoul.github.io/tools/video-trimmer.html">
 <meta property="og:title" content="Free Online Video Trimmer — Toolora">
@@ -41,8 +41,8 @@
 const $=id=>document.getElementById(id);let file=null,url=null,duration=0,busy=false,recording=false;
 const fmt=s=>{s=Math.max(0,Number(s)||0);const m=Math.floor(s/60),sec=s-m*60;return String(m).padStart(2,'0')+':'+sec.toFixed(2).padStart(5,'0')};
 const status=m=>$('status').textContent=m;
-function clampTimes(){let a=Math.max(0,Math.min(duration,Number($('start').value)||0));let b=Math.max(0,Math.min(duration,Number($('end').value)||0));if(b<a)b=a;$('start').value=a;$('end').value=b;$('startRange').value=a;$('endRange').value=b;$('startLabel').textContent=fmt(a);$('endLabel').textContent=fmt(b);$('trim').disabled=!file||b-a<.05||busy;$('previewClip').disabled=!file||b-a<.05;}
-function setFile(f){if(!f||!f.type.startsWith('video/')){status('Please choose a supported video file.');return;}file=f;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(file);$('preview').src=url;$('videoWrap').style.display='block';$('fileName').textContent=f.name+' · '+(f.size/1024/1024).toFixed(1)+' MB';$('trim').disabled=true;$('previewClip').disabled=true;status('Loading video metadata…');}
+function clampTimes(){let a=Math.max(0,Math.min(duration,Number($('start').value)||0));let b=Math.max(0,Math.min(duration,Number($('end').value)||0));if(b<a)b=a;$('start').value=a;$('end').value=b;$('startRange').value=a;$('endRange').value=b;$('startLabel').textContent=fmt(a);$('endLabel').textContent=fmt(b);$('trim').disabled=!file||b-a<.05||busy;$('previewClip').disabled=!file||b-a<.05;$('reset').disabled=!file||busy;}
+function setFile(f){if(!f||!f.type.startsWith('video/')){status('Please choose a supported video file.');return;}file=f;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(file);$('preview').src=url;$('videoWrap').style.display='block';$('fileName').textContent=f.name+' · '+(f.size/1024/1024).toFixed(1)+' MB';$('trim').disabled=true;$('previewClip').disabled=true;$('reset').disabled=true;status('Loading video metadata…');}
 $('file').addEventListener('change',e=>setFile(e.target.files[0]));
 const drop=$('drop');['dragenter','dragover'].forEach(n=>drop.addEventListener(n,e=>{e.preventDefault();drop.style.borderColor='#a99aff'}));['dragleave','drop'].forEach(n=>drop.addEventListener(n,e=>{e.preventDefault();drop.style.borderColor=''}));drop.addEventListener('drop',e=>setFile(e.dataTransfer.files[0]));
 $('preview').addEventListener('loadedmetadata',()=>{duration=$('preview').duration;if(!Number.isFinite(duration)){status('Could not read this video duration. Try another file.');return;}$('start').max=duration;$('end').max=duration;$('startRange').max=duration;$('endRange').max=duration;$('end').value=duration;$('endRange').value=duration;clampTimes();status('Video ready · '+fmt(duration)+' total duration. Set your in and out points below.');});
