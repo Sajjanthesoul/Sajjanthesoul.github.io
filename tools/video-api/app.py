@@ -42,7 +42,7 @@ worker_busy = False
 class TrimRequest(BaseModel):
     url: str = Field(min_length=8, max_length=2048)
     start: float = Field(ge=0)
-    end: float = Field(gt=0, le=MAX_CLIP_SECONDS)
+    end: float = Field(gt=0, le=MAX_SOURCE_SECONDS)
     authorized: bool = False
 
 
