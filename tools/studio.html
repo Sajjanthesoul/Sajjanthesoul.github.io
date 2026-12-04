@@ -38,6 +38,6 @@ marketify:{title:"Marketifyall Design Editor",desc:"Design canvas, templates, im
 };
 const frame=document.getElementById("editorFrame"),title=document.getElementById("appTitle"),desc=document.getElementById("appDesc"),source=document.getElementById("sourceLink"),open=document.getElementById("openLink"),live=document.getElementById("livePanel"),aether=document.getElementById("aetherPanel");
 function selectApp(id){document.querySelectorAll("[data-app]").forEach(b=>b.classList.toggle("active",b.dataset.app===id));if(id==="aether"){live.classList.add("hidden");aether.classList.remove("hidden");return;}const a=apps[id];aether.classList.add("hidden");live.classList.remove("hidden");title.textContent=a.title;desc.textContent=a.desc;source.href=a.source;open.href=a.url;frame.src=a.url;}
-document.querySelectorAll("[data-app]").forEach(b=>b.addEventListener("click",()=>selectApp(b.dataset.app)));
+document.querySelectorAll("[data-app]").forEach(b=>b.addEventListener("click",()=>selectApp(b.dataset.app)));\nconst requestedApp=new URLSearchParams(location.search).get("app");if(requestedApp)selectApp(requestedApp);
 </script>
 </body></html>
