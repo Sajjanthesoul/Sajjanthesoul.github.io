@@ -35,7 +35,7 @@ const SIZE_PRESETS = [
 ];
 
 /** Landing pages live one level up; the Czech ones under /cs/. */
-export const SITE_HOME = lang === "cs" ? "../cs/" : "../";
+export const SITE_HOME = "../../";
 
 /**
  * Browsers keep Ctrl/⌘+N and Ctrl/⌘+Shift+N for new windows — a page never
