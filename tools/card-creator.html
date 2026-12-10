@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b13">
+<meta name="description" content="Create a customizable sample ID card, preview both sides and export print-ready artwork.">
+<title>Sample Card Creator — Toolora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090b13;--panel:#111827;--panel2:#151e30;--line:#29334a;--text:#f4f6fb;--muted:#9aa6bb;--purple:#9b8cff;--cyan:#65e4dc}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#25204b 0,transparent 36%),var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif}.top{height:70px;border-bottom:1px solid #ffffff14;display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,calc((100vw - 1320px)/2));position:sticky;top:0;background:#090b13e8;backdrop-filter:blur(14px);z-index:5}.logo{font-weight:800;font-size:23px;letter-spacing:-1px;color:white;text-decoration:none}.logo b{color:var(--purple)}.top a.back{color:#c6cde0;text-decoration:none;font-size:13px}.wrap{max-width:1320px;margin:auto;padding:34px 22px 60px}.eyebrow{font:10px 'DM Mono';letter-spacing:1.5px;color:var(--cyan);text-transform:uppercase}.head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:25px}.head h1{font-size:clamp(30px,5vw,48px);letter-spacing:-2px;margin:10px 0}.head p{max-width:570px;color:var(--muted);font-size:13px;line-height:1.7}.layout{display:grid;grid-template-columns:minmax(280px,.8fr) minmax(0,1.2fr);gap:22px;align-items:start}.panel{background:linear-gradient(145deg,#151d2e,#101522);border:1px solid var(--line);border-radius:18px;padding:21px}.panel h2{font-size:16px;margin:0 0 17px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font:9px 'DM Mono';letter-spacing:1px;color:#aab4c8;text-transform:uppercase}.field input,.field textarea{width:100%;border:1px solid var(--line);background:#090e19;color:white;border-radius:9px;padding:11px;outline:0;font:12px Manrope}.field textarea{min-height:70px;resize:vertical}.field input:focus,.field textarea:focus{border-color:var(--purple)}.hint{color:#8491a8;font-size:10px;line-height:1.6;margin:12px 0}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}.btn{border:0;border-radius:10px;padding:11px 15px;background:linear-gradient(110deg,#a99aff,#6fe4db);color:#090b13;font-weight:800;font-size:12px;cursor:pointer}.btn.ghost{background:#ffffff08;border:1px solid var(--line);color:#e4e8f1}.preview-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.tabs{display:flex;gap:6px}.tab{background:#0b101c;color:#aab4c8;border:1px solid var(--line);padding:8px 12px;border-radius:8px;font-size:11px;cursor:pointer}.tab.active{background:#9b8cff20;color:#ded8ff;border-color:#8274dd}.card-wrap{display:flex;justify-content:center;padding:14px 0 18px}.idcard{width:min(100%,520px);aspect-ratio:85.6/53.98;position:relative;overflow:hidden;border-radius:17px;color:#142035;background:linear-gradient(135deg,#effaf5,#d8eee7 55%,#f4f7ee);box-shadow:0 18px 55px #0008;border:1px solid #ffffff80;padding:5.2%;display:flex;flex-direction:column}.idcard:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(35deg,transparent 0 13px,#ffffff3b 14px 15px),radial-gradient(circle at 85% 15%,#8bd8c766,transparent 35%);pointer-events:none}.card-top,.card-main,.card-bottom,.back-content{position:relative;z-index:1}.card-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #537d7180;padding-bottom:3%;gap:8px}.brandline{font-size:clamp(9px,1.5vw,15px);font-weight:800;letter-spacing:.8px}.card-kind{font:clamp(6px,.9vw,9px) 'DM Mono';text-align:right;color:#345b50}.card-main{display:grid;grid-template-columns:1fr 24%;gap:5%;padding-top:5%;flex:1}.info{display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:9% 8%}.datum small{display:block;font:clamp(5px,.75vw,8px) 'DM Mono';color:#55766c;text-transform:uppercase;letter-spacing:.6px}.datum strong{display:block;font-size:clamp(7px,1.25vw,13px);font-weight:800;margin-top:3px;overflow-wrap:anywhere}.portrait{border:1px solid #6d9d8b;border-radius:8px;background:linear-gradient(145deg,#d2e6dd,#a8c9bd);display:flex;align-items:center;justify-content:center;overflow:hidden;align-self:start;aspect-ratio:3/4;color:#47675d;font-size:10px}.portrait img{width:100%;height:100%;object-fit:cover}.card-bottom{display:flex;justify-content:space-between;align-items:end;border-top:1px solid #537d7180;padding-top:2%;font:clamp(5px,.7vw,8px) 'DM Mono';color:#42685c}.sample-stamp{font-weight:900;letter-spacing:1.2px;color:#bd3348;border:2px solid #bd3348;border-radius:5px;padding:3px 6px;transform:rotate(-7deg);font-size:clamp(7px,1.1vw,11px);opacity:.9}.back-content{display:grid;grid-template-columns:1fr;gap:8%;padding-top:8%;flex:1}.back-field{border-bottom:1px solid #6f958980;padding-bottom:3%}.back-field small{display:block;font:clamp(5px,.75vw,8px) 'DM Mono';color:#55766c;text-transform:uppercase}.back-field strong{display:block;font-size:clamp(7px,1.15vw,12px);margin-top:4px;overflow-wrap:anywhere}.back-note{font-size:clamp(6px,.8vw,9px);line-height:1.5;color:#4f6f65}.disclaimer{font:10px 'DM Mono';color:#f3c2cb;text-align:center;background:#8d2b421f;border:1px solid #8d2b4255;padding:10px;border-radius:9px;margin-top:14px}.footer{color:#7e8ba2;text-align:center;font-size:10px;padding:20px}@media(max-width:850px){.layout{grid-template-columns:1fr}.head{display:block}.head p{margin-top:8px}}@media(max-width:520px){.wrap{padding:25px 13px}.panel{padding:14px}.fields{gap:10px}.top{padding:0 15px}.card-wrap{padding:6px 0 14px}.idcard{border-radius:10px}}@media print{body{background:white;color:black}.top,.head,.editor,.preview-head,.disclaimer,.footer{display:none!important}.wrap{padding:0;margin:0;max-width:none}.layout{display:block}.panel{border:0;padding:0;background:white}.preview{display:block}.card-wrap{display:flex;justify-content:center;align-items:center;height:100vh;padding:0;page-break-after:always}.idcard{width:85.6mm;height:53.98mm;max-width:none;border-radius:3mm;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}.idcard:last-child{page-break-after:auto}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="index.html">toolora<b>.</b></a><a class="back" href="index.html">← Back to all tools</a></header>
+<main class="wrap">
+<section class="head"><div><div class="eyebrow">LOCAL-FIRST DESIGN TOOL</div><h1>Sample Card Creator</h1></div><p>Build a customizable personal or membership sample card, preview both sides, and export print-ready artwork. Your information stays in this browser and is not uploaded.</p></section>
+<div class="layout">
+<section class="panel editor">
+<h2>Card information</h2>
+<div class="fields">
+<div class="field full"><label>Organization / card title</label><input id="org" maxlength="42" value="YOUR ORGANIZATION"></div>
+<div class="field"><label>Full name</label><input id="name" maxlength="45" placeholder="Full name"></div>
+<div class="field"><label>Card number</label><input id="number" maxlength="24" placeholder="SAMPLE-0001"></div>
+<div class="field"><label>Role / membership</label><input id="role" maxlength="32" placeholder="Member"></div>
+<div class="field"><label>Date of birth</label><input id="dob" placeholder="DD / MM / YYYY"></div>
+<div class="field"><label>Issue date</label><input id="issued" placeholder="DD / MM / YYYY"></div>
+<div class="field"><label>Expiry date</label><input id="expiry" placeholder="DD / MM / YYYY"></div>
+<div class="field full"><label>Upload portrait</label><input id="photo" type="file" accept="image/png,image/jpeg,image/webp"></div>
+<div class="field full"><label>Address</label><textarea id="address" maxlength="120" placeholder="Street, city, country"></textarea></div>
+<div class="field"><label>Contact</label><input id="contact" maxlength="32" placeholder="Phone or email"></div>
+<div class="field"><label>Emergency contact</label><input id="emergency" maxlength="40" placeholder="Name / phone"></div>
+<div class="field full"><label>Additional information</label><textarea id="notes" maxlength="150" placeholder="Optional note or instructions"></textarea></div>
+</div>
+<p class="hint">Tip: use fictional or non-sensitive details for sample designs. This tool does not create official identity documents.</p>
+<div class="actions"><button class="btn" id="downloadFront">Download front PNG</button><button class="btn ghost" id="downloadBack">Download back PNG</button><button class="btn ghost" id="print">Print / Save PDF</button><button class="btn ghost" id="reset">Reset</button></div>
+</section>
+<section class="panel preview">
+<div class="preview-head"><h2 style="margin:0">Live preview</h2><div class="tabs"><button class="tab active" data-side="front">Front</button><button class="tab" data-side="back">Back</button></div></div>
+<div class="card-wrap"><article class="idcard" id="cardFront">
+<div class="card-top"><div class="brandline" id="vOrg">YOUR ORGANIZATION</div><div class="card-kind">SAMPLE MEMBER CARD</div></div>
+<div class="card-main"><div class="info">
+<div class="datum"><small>Full name</small><strong id="vName">YOUR NAME</strong></div>
+<div class="datum"><small>Card number</small><strong id="vNumber">SAMPLE-0001</strong></div>
+<div class="datum"><small>Role</small><strong id="vRole">MEMBER</strong></div>
+<div class="datum"><small>Date of birth</small><strong id="vDob">—</strong></div>
+<div class="datum"><small>Issued</small><strong id="vIssued">—</strong></div>
+<div class="datum"><small>Expires</small><strong id="vExpiry">—</strong></div>
+</div><div class="portrait" id="portrait"><span>PHOTO</span></div></div>
+<div class="card-bottom"><span>FOR DESIGN / DEMONSTRATION ONLY</span><span class="sample-stamp">SAMPLE</span></div>
+</article>
+<article class="idcard" id="cardBack" style="display:none">
+<div class="card-top"><div class="brandline" id="vOrgBack">YOUR ORGANIZATION</div><div class="card-kind">CARD INFORMATION</div></div>
+<div class="back-content">
+<div class="back-field"><small>Address</small><strong id="vAddress">—</strong></div>
+<div class="back-field"><small>Contact</small><strong id="vContact">—</strong></div>
+<div class="back-field"><small>Emergency contact</small><strong id="vEmergency">—</strong></div>
+<div class="back-field"><small>Additional information</small><strong id="vNotes">—</strong></div>
+<p class="back-note">This is a non-official sample design. It is not proof of identity, age, citizenship, authorization or entitlement.</p>
+</div>
+<div class="card-bottom"><span>NOT VALID FOR IDENTIFICATION</span><span class="sample-stamp">SAMPLE</span></div>
+</article></div>
+<div class="disclaimer">SAMPLE — NOT A GOVERNMENT ID · NOT VALID FOR IDENTIFICATION</div>
+</section>
+</div>
+</main>
+<footer class="footer">Toolora · All processing happens locally in your browser.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const fields=["org","name","number","role","dob","issued","expiry","address","contact","emergency","notes"];
+const outputMap={org:"vOrg",name:"vName",number:"vNumber",role:"vRole",dob:"vDob",issued:"vIssued",expiry:"vExpiry",address:"vAddress",contact:"vContact",emergency:"vEmergency",notes:"vNotes"};
+const value=id=>$(id).value.trim();
+function refresh(){for(const id of fields){const v=value(id)||"—";const target=$(outputMap[id]);if(target)target.textContent=id==="org"?(v==="—"?"YOUR ORGANIZATION":v):id==="name"?(v==="—"?"YOUR NAME":v):id==="role"?(v==="—"?"MEMBER":v.toUpperCase()):v;} $("vOrgBack").textContent=value("org")||"YOUR ORGANIZATION";}
+fields.forEach(id=>$(id).addEventListener("input",refresh));
+let photoUrl="";
+$("photo").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=URL.createObjectURL(f);$("portrait").innerHTML="";const img=document.createElement("img");img.src=photoUrl;$("portrait").append(img);});
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));const front=b.dataset.side==="front";$("cardFront").style.display=front?"flex":"none";$("cardBack").style.display=front?"none":"flex";}));
+function drawCard(side){return new Promise(resolve=>{const c=document.createElement("canvas");c.width=1011;c.height=638;const x=c.getContext("2d");const g=x.createLinearGradient(0,0,1011,638);g.addColorStop(0,"#effaf5");g.addColorStop(.55,"#d8eee7");g.addColorStop(1,"#f4f7ee");x.fillStyle=g;x.fillRect(0,0,1011,638);x.strokeStyle="#6b9a8b55";x.lineWidth=1;for(let i=-700;i<1500;i+=28){x.beginPath();x.moveTo(i,0);x.lineTo(i+638,638);x.stroke();}x.fillStyle="#142c26";x.font="bold 42px Manrope,Arial";x.fillText(value("org")||"YOUR ORGANIZATION",55,95);x.fillStyle="#42685c";x.font="19px monospace";x.textAlign="right";x.fillText(side==="front"?"SAMPLE MEMBER CARD":"CARD INFORMATION",955,91);x.textAlign="left";x.strokeStyle="#537d7180";x.beginPath();x.moveTo(55,122);x.lineTo(955,122);x.stroke();
+const line=(label,val,xx,yy,w=390)=>{x.fillStyle="#55766c";x.font="17px monospace";x.fillText(label.toUpperCase(),xx,yy);x.fillStyle="#142035";x.font="bold 27px Manrope,Arial";let t=val||"—";while(x.measureText(t).width>w&&t.length>4)t=t.slice(0,-4)+"…";x.fillText(t,xx,yy+36);};
+if(side==="front"){line("Full name",value("name")||"YOUR NAME",55,195,520);line("Card number",value("number")||"SAMPLE-0001",55,305,520);line("Role",value("role")||"MEMBER",55,415,250);line("Date of birth",value("dob"),350,415,240);line("Issue date",value("issued"),55,520,240);line("Expiry date",value("expiry"),350,520,240);const f=$("photo").files[0];if(f){const img=new Image();img.onload=()=>{x.fillStyle="#b6d2c7";x.fillRect(760,165,195,255);x.save();x.beginPath();x.rect(760,165,195,255);x.clip();const s=Math.max(195/img.width,255/img.height);const w=img.width*s,h=img.height*s;x.drawImage(img,760+(195-w)/2,165+(255-h)/2,w,h);x.restore();stamp();resolve(c);};img.onerror=()=>{stamp();resolve(c);};img.src=photoUrl;return;}}
+else{line("Address",value("address"),55,195,850);line("Contact",value("contact"),55,310,850);line("Emergency contact",value("emergency"),55,425,850);line("Additional information",value("notes"),55,535,850);}
+stamp();resolve(c);
+function stamp(){x.save();x.translate(855,545);x.rotate(-.12);x.strokeStyle="#bd3348";x.lineWidth=7;x.strokeRect(-90,-28,180,56);x.fillStyle="#bd3348";x.font="bold 30px monospace";x.textAlign="center";x.fillText("SAMPLE",0,10);x.restore();x.fillStyle="#42685c";x.font="16px monospace";x.textAlign="left";x.fillText("NOT VALID FOR IDENTIFICATION",55,605);}}
+);}
+async function download(side){const c=await drawCard(side);const a=document.createElement("a");a.download="toolora-sample-card-"+side+".png";a.href=c.toDataURL("image/png");a.click();}
+$("downloadFront").onclick=()=>download("front");$("downloadBack").onclick=()=>download("back");$("print").onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));$("cardFront").style.display="flex";$("cardBack").style.display="flex";window.print();};$("reset").onclick=()=>{fields.forEach(id=>$(id).value="");$("photo").value="";if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl="";$("portrait").innerHTML="<span>PHOTO</span>";refresh();};
+refresh();
+</script>
+</body></html>
