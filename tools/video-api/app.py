@@ -229,11 +229,12 @@ def create_video(payload: VideoGenerateRequest, request: Request):
     model = "fal-ai/wan/v2.7/text-to-video" if payload.mode == "text" else "fal-ai/wan/v2.7/image-to-video"
     model_input = {
         "prompt": payload.prompt,
-        "aspect_ratio": payload.aspect_ratio,
         "duration": payload.duration,
         "resolution": payload.resolution,
         "enable_safety_checker": True,
     }
+    if payload.mode == "text":
+        model_input["aspect_ratio"] = payload.aspect_ratio
     if payload.mode == "image":
         if not payload.image_data.startswith("data:image/") or ";base64," not in payload.image_data:
             raise HTTPException(400, "The uploaded image must be a valid PNG, JPG, or WebP data URL.")
