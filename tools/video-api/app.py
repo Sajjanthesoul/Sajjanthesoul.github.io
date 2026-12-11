@@ -169,6 +169,117 @@ def cleanup_job(job_id: str):
     shutil.rmtree(ROOT / job_id, ignore_errors=True)
 
 
+
+
+# AI video generation is proxied server-side so FAL_KEY is never exposed to browsers.
+import json
+import urllib.error
+import urllib.request
+
+FAL_KEY = os.getenv("FAL_KEY", "").strip()
+video_jobs = {}
+
+
+class VideoGenerateRequest(BaseModel):
+    mode: str
+    prompt: str = Field(min_length=3, max_length=5000)
+    aspect_ratio: str = "16:9"
+    duration: int = 5
+    resolution: str = "720p"
+    image_data: str | None = Field(default=None, max_length=28_000_000)
+
+
+def fal_request(url: str, method: str = "GET", payload: dict | None = None):
+    if not url.startswith("https://queue.fal.run/"):
+        raise HTTPException(502, "The inference provider returned an unexpected queue URL.")
+    body = json.dumps(payload).encode("utf-8") if payload is not None else None
+    req = urllib.request.Request(
+        url,
+        data=body,
+        method=method,
+        headers={"Authorization": f"Key {FAL_KEY}", "Content-Type": "application/json"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=45) as response:
+            return json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode("utf-8", "replace")[-1000:]
+        raise HTTPException(exc.code, f"Video provider error: {detail}")
+    except Exception as exc:
+        raise HTTPException(502, f"Could not reach the video provider: {str(exc)[:300]}")
+
+
+@app.post("/api/generate")
+def create_video(payload: VideoGenerateRequest, request: Request):
+    if not FAL_KEY:
+        raise HTTPException(503, "AI video generation is not configured yet. Add FAL_KEY to the Render service environment variables.")
+    if payload.mode not in {"text", "image"}:
+        raise HTTPException(400, "Mode must be text or image.")
+    if payload.mode == "image" and not payload.image_data:
+        raise HTTPException(400, "Upload a starting image for image-to-video generation.")
+    if payload.mode == "text" and payload.image_data:
+        raise HTTPException(400, "Image data is not accepted in text-to-video mode.")
+    if payload.aspect_ratio not in {"16:9", "9:16", "1:1", "4:3", "3:4"}:
+        raise HTTPException(400, "Unsupported aspect ratio.")
+    if payload.duration not in {5, 10, 15}:
+        raise HTTPException(400, "Choose a duration of 5, 10, or 15 seconds.")
+    if payload.resolution not in {"720p", "1080p"}:
+        raise HTTPException(400, "Choose 720p or 1080p.")
+    enforce_rate_limit(client_ip(request))
+    model = "fal-ai/wan/v2.7/text-to-video" if payload.mode == "text" else "fal-ai/wan/v2.7/image-to-video"
+    model_input = {
+        "prompt": payload.prompt,
+        "aspect_ratio": payload.aspect_ratio,
+        "duration": str(payload.duration),
+        "resolution": payload.resolution,
+        "enable_safety_checker": True,
+    }
+    if payload.mode == "image":
+        if not payload.image_data.startswith("data:image/") or ";base64," not in payload.image_data:
+            raise HTTPException(400, "The uploaded image must be a valid PNG, JPG, or WebP data URL.")
+        if len(payload.image_data) > 28_000_000:
+            raise HTTPException(413, "The image is too large. Choose an image under 20 MB.")
+        model_input["image_url"] = payload.image_data
+    result = fal_request(f"https://queue.fal.run/{model}", "POST", model_input)
+    request_id = result.get("request_id")
+    status_url = result.get("status_url")
+    response_url = result.get("response_url")
+    if not request_id or not status_url or not response_url:
+        raise HTTPException(502, "The video provider did not return a valid queued request.")
+    ip = client_ip(request)
+    video_jobs[request_id] = {
+        "owner_ip": ip,
+        "status_url": status_url,
+        "response_url": response_url,
+        "created": time.time(),
+    }
+    return {"request_id": request_id, "status": "IN_QUEUE"}
+
+
+@app.get("/api/generate/status/{request_id}")
+def video_status(request_id: str, request: Request):
+    job = video_jobs.get(request_id)
+    if not job or job["owner_ip"] != client_ip(request):
+        raise HTTPException(404, "Generation not found or expired.")
+    if time.time() - job["created"] > 60 * 60:
+        video_jobs.pop(request_id, None)
+        raise HTTPException(404, "Generation record expired. Please submit a new request.")
+    status = fal_request(job["status_url"])
+    state = status.get("status", "IN_QUEUE")
+    if state == "COMPLETED":
+        result = fal_request(job["response_url"])
+        video = result.get("video") or {}
+        video_url = video.get("url")
+        if not video_url:
+            raise HTTPException(502, "The provider completed the job but returned no video URL.")
+        video_jobs.pop(request_id, None)
+        return {"status": "COMPLETED", "video_url": video_url, "message": "Your video is ready."}
+    if state in {"FAILED", "ERROR", "CANCELLED"}:
+        detail = status.get("error") or status.get("logs") or "The model could not complete this generation."
+        video_jobs.pop(request_id, None)
+        return {"status": "FAILED", "message": str(detail)[:700]}
+    return {"status": state, "message": "The AI model is processing your video."}
+
 @app.get("/")
 def home():
     return {"service": "Toolora Video API", "status": "online"}
