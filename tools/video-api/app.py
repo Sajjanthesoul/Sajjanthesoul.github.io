@@ -230,7 +230,7 @@ def create_video(payload: VideoGenerateRequest, request: Request):
     model_input = {
         "prompt": payload.prompt,
         "aspect_ratio": payload.aspect_ratio,
-        "duration": str(payload.duration),
+        "duration": payload.duration,
         "resolution": payload.resolution,
         "enable_safety_checker": True,
     }
