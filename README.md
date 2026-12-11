@@ -1,33 +1,25 @@
-# Sajjan Ali — Developer Portfolio
+# Toolora
 
-Personal portfolio showcasing web application development, WordPress engineering and interactive 3D experiments.
+Toolora is a browser-first toolkit for creators, developers and growing businesses.
 
 **Live website:** https://sajjanthesoul.github.io/
 
-## Portfolio features
+## Main sections
 
-- Responsive, accessible navigation and mobile layout
-- Animated hero artwork and rotating technical focus
-- Scroll progress indicator and reveal-on-scroll transitions
-- Filterable project gallery
-- Professional experience timeline and technical expertise sections
-- Interactive 3D product studio and sneaker viewer
-- Analytics dashboard UI concept with clearly labelled illustrative data
-- Reduced-motion support and semantic page structure
+- Browser-based creative and productivity tools
+- Image and media utilities
+- Video tools and AI Video Studio prototype
+- Guides and articles
+- Pricing, Terms of Service, Privacy Policy and Refund Policy
 
-## Technology
+## Project structure
 
-HTML5, CSS3, JavaScript, PHP, Laravel, MySQL, WordPress, WooCommerce, Three.js, WebGL, GSAP and model-viewer.
+- `index.html` — Toolora homepage
+- `tools/` — individual tools, blog and policy pages
+- `tools/video-api/` — video API prototype
 
-## Local development
+Toolora is a static GitHub Pages website. Some tools may rely on external providers; availability and limits depend on each integration. AI video generation is currently in development and is not advertised as a live paid feature.
 
-This is a static GitHub Pages site. Open `index.html` in a local static server to preview it, or publish from the `main` branch using GitHub Pages.
+## Development
 
-## Project demos
-
-- [Paw & Polish — Pet Grooming E-commerce Concept](https://sajjanthesoul.github.io/demos/paw-polish/)
-- [Interactive 3D Product Studio](https://sajjanthesoul.github.io/demos/3d-studio.html)
-- [3D Sneaker Viewer](https://sajjanthesoul.github.io/demos/product-preview-2026.html)
-- [Analytics Dashboard Concept](https://sajjanthesoul.github.io/demos/dashboard.html)
-
-Third-party sample 3D models retain their original licences and attribution in the relevant demo.
+Edit the HTML, CSS and JavaScript files in this repository and publish from the configured GitHub Pages branch.
