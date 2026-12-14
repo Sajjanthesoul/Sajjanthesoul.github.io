@@ -1,0 +1,272 @@
+/* Full 3D scroll-driven workplace */
+#dream-world{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#18241a,#080b09 75%)}
+#dream-canvas{display:block;width:100%;height:100%;outline:0}
+.world-vignette{position:absolute;inset:0;background:linear-gradient(90deg,#080b09a8,transparent 38%,transparent 70%,#080b0970),linear-gradient(0deg,#080b09a8,transparent 35%,#080b0940);pointer-events:none}
+.dream-world-enabled .site-header,.dream-world-enabled main,.dream-world-enabled .footer{position:relative;z-index:2}
+.dream-world-enabled .site-header{background:#080b09a8}
+.dream-world-enabled .hero{background:linear-gradient(90deg,#080b09b8 0%,#080b0970 56%,transparent 100%)}
+.dream-world-enabled .trust-strip{background:#0b100dc9;backdrop-filter:blur(10px)}
+.dream-world-enabled .backend-section,.dream-world-enabled .expertise-section,.dream-world-enabled .about-section{background:#0b100dc9;backdrop-filter:blur(8px)}
+.dream-world-enabled .project-art{background-color:#101811dd}
+.dream-world-enabled .project-details{background:#0b100d99}
+.dream-world-enabled .freelance-panel{backdrop-filter:blur(12px)}
+.world-hud{position:fixed;z-index:12;right:28px;top:102px;display:grid;gap:7px;text-align:right;pointer-events:none;padding:13px 15px;border:1px solid #a6c87540;background:#09100bd9;backdrop-filter:blur(14px);box-shadow:0 12px 45px #0005}
+.world-hud-kicker{font:8px var(--mono);letter-spacing:1.7px;color:#94a98a}
+.world-hud strong{font:600 11px var(--mono);letter-spacing:1px;color:var(--lime)}
+.world-hud>span:last-child{font:8px var(--mono);color:#71816d}
+.world-scroll-hint{position:fixed;z-index:12;right:28px;bottom:25px;display:flex;align-items:center;gap:10px;color:#b5c3aa;font:8px var(--mono);letter-spacing:1.5px;pointer-events:none;transition:opacity .4s}
+.world-scroll-hint span{width:22px;height:34px;border:1px solid #b6d28b88;border-radius:14px;position:relative}
+.world-scroll-hint span:after{content:"";position:absolute;width:3px;height:6px;left:8px;top:6px;background:var(--lime);border-radius:3px;animation:worldScroll 1.4s ease-in-out infinite}
+@keyframes worldScroll{to{transform:translateY(12px);opacity:0}}
+.world-room-label{font:10px var(--mono);letter-spacing:2px}
+@media(max-width:700px){.world-hud{top:82px;right:12px;padding:9px 11px}.world-hud-kicker{font-size:7px}.world-hud strong{font-size:9px}.world-scroll-hint{right:12px;bottom:12px;font-size:7px}.world-vignette{background:linear-gradient(90deg,#080b0990,transparent 80%),linear-gradient(0deg,#080b09b0,transparent 45%)}.dream-world-enabled .hero{background:linear-gradient(90deg,#080b09c9,transparent)}}
+@media(prefers-reduced-motion:reduce){.world-scroll-hint{display:none}}
+
+
+/* Immersive correction: make the existing portfolio content feel embedded in the 3D rooms,
+   instead of presenting an opaque second website over the world. */
+.dream-world-enabled {
+  background: #080d09;
+}
+.dream-world-enabled .site-header {
+  background: rgba(7, 12, 8, .58);
+  border-bottom: 1px solid rgba(184, 220, 150, .16);
+  backdrop-filter: blur(16px);
+}
+.dream-world-enabled main > section:not(.trust-strip) {
+  background: transparent !important;
+  border-color: transparent !important;
+}
+.dream-world-enabled main > section.wrap {
+  width: min(1160px, calc(100% - 40px));
+  margin: 30px auto;
+  padding: clamp(30px, 5vw, 66px);
+  border: 1px solid rgba(184, 220, 150, .22);
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(10, 18, 12, .76), rgba(9, 15, 12, .56)) !important;
+  box-shadow: 0 28px 90px rgba(0, 0, 0, .28), inset 0 1px rgba(225, 255, 210, .08);
+  backdrop-filter: blur(9px);
+  transform: perspective(1600px) rotateX(calc(.35deg + var(--world-panel-tilt, 0deg))) translateY(var(--world-panel-lift, 0px));
+  transform-style: preserve-3d;
+}
+.dream-world-enabled main > section:not(.wrap):not(.trust-strip) > .wrap {
+  width: min(1160px, calc(100% - 40px));
+  margin: 30px auto;
+  padding: clamp(30px, 5vw, 66px);
+  border: 1px solid rgba(184, 220, 150, .22);
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(10, 18, 12, .76), rgba(9, 15, 12, .56));
+  box-shadow: 0 28px 90px rgba(0, 0, 0, .28), inset 0 1px rgba(225, 255, 210, .08);
+  backdrop-filter: blur(9px);
+  transform: perspective(1600px) rotateX(calc(.35deg + var(--world-panel-tilt, 0deg))) translateY(var(--world-panel-lift, 0px));
+  transform-style: preserve-3d;
+}
+.dream-world-enabled .hero {
+  min-height: 660px;
+  padding-top: 86px;
+  padding-bottom: 58px;
+  background: linear-gradient(110deg, rgba(7, 13, 9, .78), rgba(7, 13, 9, .36)) !important;
+}
+.dream-world-enabled .trust-strip {
+  background: rgba(8, 15, 10, .62);
+  border-block: 1px solid rgba(184, 220, 150, .18);
+  backdrop-filter: blur(14px);
+}
+.dream-world-enabled .backend-card,
+.dream-world-enabled .expertise-card,
+.dream-world-enabled .freelance-panel,
+.dream-world-enabled .project-details,
+.dream-world-enabled .timeline-item,
+.dream-world-enabled .model-tile {
+  background-color: rgba(12, 21, 14, .68);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 14px 38px rgba(0, 0, 0, .18), inset 0 1px rgba(220, 255, 205, .06);
+  transform-style: preserve-3d;
+}
+.dream-world-enabled .project-art {
+  background-color: rgba(16, 25, 18, .72);
+  backdrop-filter: blur(6px);
+}
+.dream-world-enabled .expertise-section,
+.dream-world-enabled .backend-section,
+.dream-world-enabled .about-section,
+.dream-world-enabled .freelance-section,
+.dream-world-enabled .model-gallery-section {
+  background: transparent !important;
+}
+.dream-world-enabled .contact-section {
+  padding: 30px 0;
+  background: transparent !important;
+  color: var(--text);
+}
+.dream-world-enabled .contact-inner {
+  background: linear-gradient(135deg, rgba(10, 18, 12, .82), rgba(9, 15, 12, .64));
+  border: 1px solid rgba(184, 220, 150, .3);
+  border-radius: 22px;
+  box-shadow: 0 28px 90px rgba(0, 0, 0, .3);
+  backdrop-filter: blur(12px);
+}
+.dream-world-enabled .contact-section .eyebrow,
+.dream-world-enabled .contact-inner > p:not(.eyebrow),
+.dream-world-enabled .contact-secondary,
+.dream-world-enabled .contact-email {
+  color: #c6d3bd;
+}
+.dream-world-enabled .contact-inner h2,
+.dream-world-enabled .contact-inner h2 em {
+  color: #f0f5e9;
+}
+.dream-world-enabled .contact-inner h2 em { color: var(--lime); }
+.dream-world-enabled .footer {
+  padding: 24px 30px;
+  border: 1px solid rgba(184, 220, 150, .16);
+  border-radius: 16px;
+  background: rgba(8, 14, 10, .68);
+  backdrop-filter: blur(12px);
+}
+.dream-world-enabled .section-heading,
+.dream-world-enabled .project,
+.dream-world-enabled .backend-card,
+.dream-world-enabled .expertise-card,
+.dream-world-enabled .timeline-item,
+.dream-world-enabled .model-tile {
+  transform-style: preserve-3d;
+}
+.dream-world-enabled .backend-card:hover,
+.dream-world-enabled .expertise-card:hover,
+.dream-world-enabled .model-tile:hover {
+  transform: translateY(-6px) rotateX(1deg) rotateY(-1deg);
+}
+@media (max-width: 700px) {
+  .dream-world-enabled main > section.wrap,
+  .dream-world-enabled main > section:not(.wrap):not(.trust-strip) > .wrap {
+    width: calc(100% - 22px);
+    margin: 16px auto;
+    padding: 26px 18px;
+    border-radius: 16px;
+    transform: none;
+  }
+  .dream-world-enabled .hero {
+    min-height: auto;
+    padding-top: 88px;
+    padding-bottom: 36px;
+  }
+  .dream-world-enabled .contact-section { padding: 16px 0; }
+  .dream-world-enabled .footer { margin: 12px; padding: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dream-world-enabled main > section.wrap,
+  .dream-world-enabled main > section:not(.wrap):not(.trust-strip) > .wrap {
+    transform: none;
+  }
+}
+
+
+/* True full-screen 3D mode: no conventional page layer in front of the world.
+   The document remains tall only to provide the scroll input for the camera journey. */
+html:has(body.dream-world-enabled) {
+  background: #080d09;
+  scroll-behavior: auto;
+}
+body.dream-world-enabled {
+  position: relative;
+  min-height: 600vh;
+  height: auto;
+  margin: 0;
+  overflow-x: hidden;
+  background: #080d09;
+}
+.dream-world-enabled #dream-world {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+.dream-world-enabled #dream-canvas {
+  width: 100vw;
+  height: 100dvh;
+}
+.dream-world-enabled .world-vignette,
+.dream-world-enabled .world-hud,
+.dream-world-enabled .world-scroll-hint,
+.dream-world-enabled .scroll-progress,
+.dream-world-enabled .ambient,
+.dream-world-enabled .site-header,
+.dream-world-enabled main,
+.dream-world-enabled .footer {
+  display: none !important;
+}
+.dream-world-enabled main {
+  position: absolute !important;
+  width: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+}
+@media (max-width: 700px) {
+  body.dream-world-enabled { min-height: 600vh; }
+  .dream-world-enabled #dream-world { inset: 0; }
+  .dream-world-enabled #dream-canvas { width: 100vw; height: 100dvh; }
+}
+
+
+/* Force the portfolio into a pure 3D viewport. The only visible site element is the WebGL world. */
+html body.dream-world-enabled > *:not(#dream-world) {
+  display: none !important;
+}
+html body.dream-world-enabled #dream-world {
+  display: block !important;
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  z-index: 2147483000 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: none !important;
+}
+html body.dream-world-enabled #dream-canvas {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+html body.dream-world-enabled #dream-world .world-vignette {
+  display: none !important;
+}
+html body.dream-world-enabled {
+  min-height: 600vh !important;
+  height: auto !important;
+  overflow-x: hidden !important;
+}
+
+
+/* WLT-inspired immersive portfolio mode: the experience is the 3D world itself.
+   Keep the scroll track, remove every conventional DOM layer from the viewport. */
+html:has(body.dream-world-enabled), body.dream-world-enabled {
+  margin: 0 !important; padding: 0 !important; width: 100%;
+  background: #070b09 !important; overflow-x: hidden !important;
+}
+body.dream-world-enabled { min-height: 720vh !important; height: auto !important; }
+.dream-world-enabled #dream-world {
+  position: fixed !important; inset: 0 !important; z-index: 9999 !important;
+  display: block !important; width: 100vw !important; height: 100vh !important;
+  height: 100dvh !important; opacity: 1 !important; pointer-events: none !important;
+  background: #070b09 !important;
+}
+.dream-world-enabled #dream-canvas { display:block !important; width:100% !important; height:100% !important; }
+.dream-world-enabled .site-header,
+.dream-world-enabled main,
+.dream-world-enabled .footer,
+.dream-world-enabled .world-hud,
+.dream-world-enabled .world-scroll-hint,
+.dream-world-enabled .scroll-progress,
+.dream-world-enabled .ambient,
+.dream-world-enabled .world-vignette { display:none !important; }
+.dream-world-enabled main {
+  position:absolute !important; left:-100000px !important; top:0 !important;
+  width:1px !important; height:1px !important; overflow:hidden !important;
+}
+@media (max-width:700px) {
+  body.dream-world-enabled { min-height:720vh !important; }
+  .dream-world-enabled #dream-world { height:100dvh !important; }
+}

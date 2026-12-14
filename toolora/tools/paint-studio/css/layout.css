@@ -1,0 +1,737 @@
+/* ==========================================================================
+   Paint Studio — application shell layout
+   ========================================================================== */
+
+/* editor/index.html sets viewport-fit=cover, so the shell pads itself out of
+   the notch, the rounded corners and the home indicator (env(safe-area-*)) */
+:root {
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+}
+
+/* The closed phone sidebar waits off-screen to the right. body's own
+   overflow: hidden does not stop mobile Chrome from widening the layout
+   viewport to take it in (714 px on a 390 px phone), which pushed every fixed
+   and top-layer element — dialogs, toasts, menus — off-screen. Clipping the
+   root keeps the layout viewport at the screen width. */
+html {
+  overflow: hidden; /* browsers without overflow: clip */
+  overflow: clip;
+}
+
+.app {
+  display: grid;
+  grid-template-rows:
+    calc(var(--h-top) + var(--safe-t)) var(--h-options) 1fr
+    calc(var(--h-status) + var(--safe-b));
+  height: 100vh; /* browsers without dynamic viewport units */
+  height: 100dvh;
+  min-height: 0;
+  background: var(--bg-0);
+  animation: app-in var(--t-slow) both;
+}
+
+@keyframes app-in {
+  from {
+    opacity: 0;
+    transform: scale(0.995);
+  }
+}
+
+/* ------------------------------- top bar --------------------------------- */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: var(--safe-t) calc(10px + var(--safe-r)) 0 calc(12px + var(--safe-l));
+  background: var(--bg-1);
+  border-bottom: 1px solid var(--stroke);
+  box-shadow: var(--sh-1);
+  z-index: 30;
+  min-width: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-right: 4px;
+  flex: none;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  color: #fff;
+  background: linear-gradient(140deg, var(--accent), var(--accent-2));
+  box-shadow: 0 2px 10px var(--accent-glow), var(--sh-inset);
+}
+
+.brand-mark .icon {
+  width: 17px;
+  height: 17px;
+  stroke-width: 2;
+}
+
+.brand-mark.lg {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+}
+
+.brand-mark.lg .icon {
+  width: 28px;
+  height: 28px;
+}
+
+.brand-name {
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -0.2px;
+  white-space: nowrap;
+}
+
+.brand-name em {
+  font-style: normal;
+  font-weight: 450;
+  color: var(--text-2);
+}
+
+/* the menus keep their room: the document name gives way first (and on
+   narrow screens, where the name is hidden, the menu bar scrolls) */
+/* (the padding keeps the buttons' focus ring inside the scroller) */
+.menubar {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  flex: 0 0 auto;
+  min-width: 0;
+  padding: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.menubar::-webkit-scrollbar {
+  display: none;
+}
+
+.topbar-doc {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 auto;
+  justify-content: center;
+  overflow: hidden;
+  overflow: clip;
+  overflow-clip-margin: 4px; /* the name's focus ring */
+}
+
+.doc-title {
+  max-width: 240px;
+  min-width: 60px;
+  padding: 4px 8px;
+  font-size: 12.5px;
+  font-weight: 550;
+  text-align: right;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  transition: background var(--t-fast), border-color var(--t-fast);
+  field-sizing: content;
+}
+
+.doc-title:hover {
+  background: var(--bg-2);
+}
+
+.doc-title:focus {
+  background: var(--bg-2);
+  border-color: var(--accent);
+  text-align: left;
+}
+
+/* short of room the size goes before the name does */
+.doc-meta {
+  flex: 0 100 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 11px;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+
+/* ----------------------------- options bar ------------------------------- */
+
+.optionsbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 calc(10px + var(--safe-r)) 0 calc(10px + var(--safe-l));
+  background: linear-gradient(var(--bg-1), var(--bg-1)) padding-box;
+  border-bottom: 1px solid var(--stroke);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  z-index: 20;
+  min-width: 0;
+}
+
+.optionsbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Bars that scroll sideways with a hidden scrollbar fade out at the edge
+   where more is hidden (ui.js sets the classes and turns the mouse wheel
+   sideways over them). */
+.more-end {
+  -webkit-mask-image: linear-gradient(to left, transparent, #000 32px);
+  mask-image: linear-gradient(to left, transparent, #000 32px);
+}
+
+.more-start {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 32px);
+  mask-image: linear-gradient(to right, transparent, #000 32px);
+}
+
+.more-start.more-end {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 32px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 32px), transparent);
+}
+
+.opt-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding-right: 6px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex: none;
+}
+
+.opt-title .icon {
+  width: 17px;
+  height: 17px;
+  color: var(--accent);
+}
+
+/* ------------------------------ workspace -------------------------------- */
+
+.workspace {
+  display: grid;
+  grid-template-columns:
+    calc(var(--w-rail) + var(--safe-l)) minmax(0, 1fr)
+    calc(var(--w-side) + var(--safe-r));
+  min-height: 0;
+  min-width: 0;
+}
+
+.workspace.side-collapsed {
+  grid-template-columns: calc(var(--w-rail) + var(--safe-l)) minmax(0, 1fr) var(--safe-r);
+}
+
+.workspace.side-collapsed .sidebar {
+  display: none;
+}
+
+/* -------------------------------- rail ----------------------------------- */
+
+.rail {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 6px 8px calc(6px + var(--safe-l));
+  background: var(--bg-1);
+  border-right: 1px solid var(--stroke);
+  overflow-y: auto;
+  overflow-x: hidden;
+  z-index: 15;
+}
+
+.rail-group {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+}
+
+.rail-group + .rail-group {
+  padding-top: 6px;
+  border-top: 1px solid var(--stroke);
+}
+
+.rail-label {
+  grid-column: 1 / -1;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: var(--text-3);
+  padding: 1px 2px 2px;
+}
+
+/* -------------------------------- stage ---------------------------------- */
+
+.stage {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  background: var(--stage);
+  overflow: hidden;
+  touch-action: none;
+}
+
+.view-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* holds DOM-based overlays positioned in stage space (text editor, handles) */
+.stage-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.stage-hud {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.zoombar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: var(--r-full);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid var(--stroke-2);
+  box-shadow: var(--sh-2);
+  pointer-events: auto;
+}
+
+.zoom-value {
+  min-width: 54px;
+  padding: 3px 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  border-radius: var(--r-sm);
+  transition: background var(--t-fast);
+}
+
+.zoom-value:hover {
+  background: var(--bg-3);
+}
+
+.dropzone {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 8;
+  background: rgba(10, 11, 15, 0.6);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--t-med);
+}
+
+.dropzone.is-active {
+  opacity: 1;
+}
+
+.dropzone-card {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 34px 52px;
+  border-radius: var(--r-xl);
+  border: 2px dashed var(--accent);
+  background: var(--bg-1);
+  box-shadow: var(--sh-3);
+  text-align: center;
+  transform: scale(0.96);
+  transition: transform var(--t-med);
+}
+
+.dropzone.is-active .dropzone-card {
+  transform: scale(1);
+}
+
+.dropzone-card .icon {
+  width: 34px;
+  height: 34px;
+  color: var(--accent);
+}
+
+.dropzone-card strong {
+  font-size: 15px;
+}
+
+.dropzone-card span {
+  font-size: 11.5px;
+  color: var(--text-3);
+}
+
+/* ------------------------------- sidebar --------------------------------- */
+
+/* The colour panel and the tabbed panels share the column. On a short
+   window (a 1366 × 768 laptop, a phone held sideways) the colour panel gives
+   way first — it shrinks and scrolls inside — so the Layers / Adjust /
+   Filters panel always keeps a usable height; the column itself scrolls only
+   as the last resort. */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  padding-right: var(--safe-r);
+  background: var(--bg-1);
+  border-left: 1px solid var(--stroke);
+  z-index: 15;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.panel {
+  border-bottom: 1px solid var(--stroke);
+  flex: none;
+}
+
+.color-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 0 1 auto;
+  /* the header with its buttons (collapse, eyedropper, close) stays */
+  min-height: 33px;
+}
+
+.color-panel .panel-head {
+  flex: none;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 8px 0 12px;
+}
+
+.panel-head h2 {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--text-3);
+  flex: 1 1 auto;
+}
+
+.tabs {
+  display: flex;
+  gap: 2px;
+  padding: 6px 6px 0;
+  flex: none;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 7px 4px;
+  font-size: 11.5px;
+  font-weight: 550;
+  color: var(--text-2);
+  border-radius: var(--r-sm) var(--r-sm) 0 0;
+  border-bottom: 2px solid transparent;
+  transition: color var(--t-fast), background var(--t-fast),
+    border-color var(--t-fast);
+}
+
+.tab .icon {
+  width: 15px;
+  height: 15px;
+}
+
+.tab:hover {
+  color: var(--text);
+  background: var(--bg-2);
+}
+
+.tab.is-active {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+  background: var(--bg-2);
+}
+
+/* basis 0: the panels take what the colour panel leaves, and never less
+   than their minimum (the colour panel shrinks instead) */
+.tab-panels {
+  position: relative;
+  flex: 1 1 0;
+  min-height: min(250px, 66%);
+  display: flex;
+  border-top: 1px solid var(--stroke);
+}
+
+.tab-panel {
+  display: none;
+  flex-direction: column;
+  min-height: 0;
+  width: 100%;
+}
+
+.tab-panel.is-active {
+  display: flex;
+  animation: panel-in var(--t-med) both;
+}
+
+/* opacity only: a moving panel would make the scrolling column overflow */
+@keyframes panel-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.panel-hint {
+  padding: 8px 12px 12px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--text-3);
+  border-top: 1px solid var(--stroke);
+}
+
+.panel-actions {
+  display: flex;
+  gap: 6px;
+  padding: 8px 10px;
+  border-top: 1px solid var(--stroke);
+}
+
+.panel-actions .btn {
+  flex: 1 1 0;
+  justify-content: center;
+}
+
+/* ------------------------------ status bar ------------------------------- */
+
+.statusbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 calc(12px + var(--safe-r)) var(--safe-b) calc(12px + var(--safe-l));
+  font-size: 11px;
+  color: var(--text-3);
+  background: var(--bg-1);
+  border-top: 1px solid var(--stroke);
+  z-index: 20;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.status-item {
+  font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.status-item:empty {
+  display: none;
+}
+
+#statusTool {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ------------------------------ responsive ------------------------------- */
+
+@media (max-width: 1180px) {
+  :root {
+    --w-side: 262px;
+  }
+}
+
+@media (max-width: 980px) {
+  :root {
+    --w-rail: 46px;
+    --h-top: 46px;
+  }
+
+  .rail-group {
+    grid-template-columns: 1fr;
+  }
+
+  .rail-label {
+    display: none;
+  }
+
+  .brand-name,
+  .topbar-doc {
+    display: none;
+  }
+
+  /* without the name the menu bar is the one that gives way: tighter
+     buttons, then sideways scrolling */
+  .menubar {
+    flex: 0 1 auto;
+  }
+
+  /* (components.css comes later: a bare .menu-btn here would lose to it) */
+  .menubar .menu-btn {
+    padding: 0 6px;
+  }
+}
+
+@media (max-width: 760px) {
+  .workspace,
+  .workspace.side-collapsed {
+    grid-template-columns: calc(var(--w-rail) + var(--safe-l)) minmax(0, 1fr);
+  }
+
+  /* the panels slide in over the stage; their width includes the right inset.
+     Closed, they are also invisible, so Tab does not wander into them. */
+  .sidebar,
+  .workspace.side-collapsed .sidebar {
+    display: flex;
+    position: fixed;
+    top: calc(var(--h-top) + var(--safe-t) + var(--h-options));
+    right: 0;
+    bottom: calc(var(--h-status) + var(--safe-b));
+    width: calc(min(320px, 88vw) + var(--safe-r));
+    box-shadow: var(--sh-3);
+    transform: translateX(101%);
+    visibility: hidden;
+    transition: transform var(--t-slow), visibility 0s linear var(--t-slow);
+    z-index: 40;
+  }
+
+  .sidebar.is-open,
+  .workspace.side-collapsed .sidebar.is-open {
+    transform: none;
+    visibility: visible;
+    transition: transform var(--t-slow);
+  }
+
+  .statusbar {
+    gap: 10px;
+  }
+
+  #statusHint {
+    display: none;
+  }
+
+  /* keep undo/redo and Export reachable: the rest lives in the menus */
+  .topbar {
+    padding: var(--safe-t) calc(6px + var(--safe-r)) 0 calc(8px + var(--safe-l));
+    gap: 4px;
+  }
+
+  #themeBtn,
+  #helpBtn,
+  .topbar-actions .sep {
+    display: none;
+  }
+}
+
+/* Adjust and Filters preview on the picture, which the sheet would hide on a
+   phone held upright: there it comes up from the bottom instead, as wide as
+   the stage, and leaves the top of the picture and the task bar in view. The
+   colour panel has no part in them: only its close button stays, at the end
+   of the tabs. */
+@media (max-width: 760px) and (orientation: portrait) {
+  .workspace .sidebar[data-tab="adjust"],
+  .workspace .sidebar[data-tab="filters"] {
+    top: auto;
+    left: calc(var(--w-rail) + var(--safe-l));
+    width: auto;
+    height: min(46%, 420px);
+    border-left: 0;
+    border-top: 1px solid var(--stroke);
+  }
+
+  .workspace .sidebar[data-tab="adjust"]:not(.is-open),
+  .workspace .sidebar[data-tab="filters"]:not(.is-open) {
+    transform: translateY(101%);
+  }
+
+  .sidebar[data-tab="adjust"] .color-panel,
+  .sidebar[data-tab="filters"] .color-panel {
+    position: absolute;
+    top: 3px;
+    right: var(--safe-r);
+    min-height: 0;
+    border: 0;
+    z-index: 1;
+  }
+
+  .sidebar[data-tab="adjust"] .color-panel .panel-head > :not(.sidebar-close),
+  .sidebar[data-tab="filters"] .color-panel .panel-head > :not(.sidebar-close),
+  .sidebar[data-tab="adjust"] .color-body,
+  .sidebar[data-tab="filters"] .color-body,
+  .sidebar[data-tab="adjust"] .panel-hint,
+  .sidebar[data-tab="filters"] .panel-hint {
+    display: none;
+  }
+
+  .sidebar[data-tab="adjust"] .tabs,
+  .sidebar[data-tab="filters"] .tabs {
+    padding-right: 46px;
+  }
+}
+
+@media (max-width: 520px) {
+  .brand {
+    display: none;
+  }
+
+  /* the icon alone — but the label stays the button's accessible name */
+  .btn-primary#exportBtn span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  #exportBtn {
+    position: relative;
+    padding: 0 9px;
+  }
+}

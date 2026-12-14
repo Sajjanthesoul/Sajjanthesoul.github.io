@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10140e">
+<title>3D Product Studio | Sajjan Ali</title>
+<meta name="description" content="Explore interactive 3D product models and customise a 3D T-shirt in Sajjan Ali's product studio.">
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<script src="../assets/vendor/three.min.js"></script>
+<style>
+:root{--bg:#10140e;--panel:#191f16;--line:#303b29;--muted:#aab39f;--lime:#c9f36a;--white:#f4f6ee}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{width:min(1180px,100%);margin:auto;padding:20px 24px 42px}.top{display:flex;justify-content:space-between;align-items:center;padding:5px 0 18px;border-bottom:1px solid #ffffff12}.back{font-size:11px;color:#d7e5c7;letter-spacing:.8px;text-decoration:none}.brand{font-size:10px;letter-spacing:2px;color:var(--lime);font-weight:800}
+.eyebrow{margin:30px 0 8px;color:var(--lime);font-size:10px;font-weight:800;letter-spacing:2.5px}h1{font-size:clamp(36px,6vw,62px);line-height:1;letter-spacing:-2.5px;margin:0}h1 span{color:var(--lime)}.intro{color:var(--muted);max-width:720px;margin:13px 0 0;font-size:14px}
+.section{margin-top:35px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:15px}.section-head h2{font-size:23px;margin:0}.section-head p{font-size:11px;color:var(--muted);margin:0}
+.product-shell,.config-shell{border:1px solid var(--line);border-radius:18px;background:var(--panel);overflow:hidden}.product-top{height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid #ffffff10}.live{display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:1.4px;font-weight:800}.dot{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px #c9f36a99}.model-tag{font-size:10px;color:#899582;letter-spacing:1px}
+.model-stage{position:relative;height:clamp(300px,48vw,510px);background:radial-gradient(ellipse at 50% 45%,#46543a 0%,#202a1b 75%)}model-viewer{width:100%;height:100%;display:block;background:transparent;--poster-color:transparent}
+.model-loader{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#0c100bea;z-index:3;text-align:center}.model-loader.hide{display:none}.spinner{width:32px;height:32px;border:3px solid #ffffff40;border-top-color:white;border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.loader-label{font-size:12px;font-weight:800;letter-spacing:1px}.loader-percent{font-size:24px;font-weight:800}.loader-track{height:6px;width:min(240px,70%);background:#ffffff35;border-radius:9px;overflow:hidden}.loader-fill{height:100%;width:0;background:#fff}
+.model-picker{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px}.model-choice{background:#20271d;border:1px solid #394431;border-radius:12px;color:#e9eddf;padding:12px;text-align:left;cursor:pointer;min-height:76px}.model-choice.active{border-color:var(--lime);background:#2b3522}.model-choice b{display:block;font-size:12px}.model-choice small{display:block;color:#aab39f;font-size:10px;margin-top:4px}.model-choice:hover{border-color:#b6d96a}
+.model-note{border-top:1px solid #ffffff10;padding:12px 16px;color:#87917d;font-size:10px}.model-note a{color:var(--lime)}
+.config-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.85fr);gap:0}.tee-custom-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,.82fr);gap:0}.tee-custom-controls{padding:20px;border-left:1px solid #ffffff10}.tee-custom-controls h3{margin:0 0 5px;font-size:19px}.tee-custom-controls>p{margin:0 0 16px;color:var(--muted);font-size:11px}.tee-preview{margin-top:16px;border:1px solid #394431;border-radius:12px;background:radial-gradient(ellipse at 50% 45%,#35432c,#151c12);overflow:hidden}.tee-preview-head{padding:10px 12px;border-bottom:1px solid #ffffff14;color:#c9f36a;font-size:9px;font-weight:900;letter-spacing:1.3px}.tee-preview svg{display:block;width:100%;height:auto;max-height:230px}.field-hint{display:block;color:#899582;font-size:10px;margin-top:6px}.size-options{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}.size-option{padding:9px 2px;border-radius:7px;border:1px solid #3b4732;background:#11170f;color:#dce5d1;font-size:10px;cursor:pointer}.size-option.active{border-color:var(--lime);color:var(--lime);background:#2b3522}.tee-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}.tee-real-stage{height:clamp(360px,52vw,560px);background:radial-gradient(ellipse at 50% 45%,#46543a 0%,#202a1b 75%)}.tee-real-stage model-viewer{width:100%;height:100%;display:block;background:transparent;--poster-color:transparent}
+.controls{padding:22px;border-left:1px solid #ffffff10}.controls h3{margin:0 0 5px;font-size:19px}.controls>p{margin:0 0 20px;color:var(--muted);font-size:11px}.field{margin-top:17px}.field label{display:block;margin-bottom:8px;color:#dce5d1;font-size:10px;font-weight:800;letter-spacing:1.2px}.swatches{display:flex;gap:9px;flex-wrap:wrap}.swatch{width:30px;height:30px;border-radius:50%;border:2px solid #ffffff55;cursor:pointer;box-shadow:0 0 0 2px transparent}.swatch.active{box-shadow:0 0 0 2px var(--lime);border-color:#fff}.control-input,.control-select{width:100%;background:#11170f;border:1px solid #3b4732;border-radius:8px;padding:11px 12px;color:#f4f6ee;font:12px Inter,system-ui,sans-serif;outline:none}.control-input:focus,.control-select:focus{border-color:var(--lime)}.inline-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.color-input{width:100%;height:40px;border:1px solid #3b4732;border-radius:8px;background:#11170f;padding:4px}.actions{display:flex;gap:9px;margin-top:22px}.action{flex:1;border:0;border-radius:8px;padding:12px 10px;background:var(--lime);color:#171a11;font-size:11px;font-weight:900;cursor:pointer}.action.secondary{background:#2b3525;color:#eaf1df;border:1px solid #46533b}.action:hover{filter:brightness(1.08)}
+.footer{display:flex;justify-content:space-between;gap:12px;margin-top:25px;color:#788370;font-size:10px;letter-spacing:.6px}.footer a{color:var(--lime);text-decoration:none}
+@media(max-width:760px){.tee-custom-layout{grid-template-columns:1fr}.tee-custom-controls{border-left:0;border-top:1px solid #ffffff10;padding:18px}.wrap{padding:16px 13px 30px}.brand{font-size:9px;letter-spacing:1px}.eyebrow{margin-top:25px}.section{margin-top:27px}.section-head{display:block}.section-head p{margin-top:5px}.model-stage{height:360px}.model-picker{grid-template-columns:repeat(2,1fr);gap:8px;padding:10px}.model-choice{min-height:65px;padding:10px}.config-layout{grid-template-columns:1fr}.tee-real-stage{height:390px}.controls{border-left:0;border-top:1px solid #ffffff10;padding:18px}.footer{font-size:9px;flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="back" href="../index.html">← &nbsp; BACK TO PORTFOLIO</a><div class="brand">SAJJAN ALI &nbsp;·&nbsp; DIGITAL CRAFT</div></header>
+<main>
+<div class="eyebrow">INTERACTIVE COMMERCE EXPERIENCES &nbsp; / &nbsp; 003</div>
+<h1>3D Product <span>Studio.</span></h1>
+<p class="intro">Explore real-time 3D products, rotate and zoom every model, then create your own T-shirt design in the interactive configurator.</p>
+
+<section class="section">
+<div class="section-head"><h2>Explore the model collection</h2><p>Choose a model to load it into the viewer</p></div>
+<div class="product-shell">
+<div class="product-top"><div class="live"><span class="dot"></span> LIVE 3D VIEWER</div><div class="model-tag" id="modelType">GLB / PBR MATERIALS</div></div>
+<div class="model-stage">
+<div class="model-loader" id="modelLoader"><div class="spinner"></div><div class="loader-label" id="loaderLabel">LOADING 3D MODEL</div><div class="loader-percent" id="loaderPercent">0%</div><div class="loader-track"><div class="loader-fill" id="loaderFill"></div></div></div>
+<model-viewer id="productViewer" src="../assets/models/running-sneaker.glb" alt="Interactive 3D running sneaker" camera-controls auto-rotate rotation-per-second="18deg" shadow-intensity="1" exposure="1.1" environment-image="neutral" camera-orbit="35deg 70deg auto" field-of-view="28deg" min-camera-orbit="auto auto auto" max-camera-orbit="auto auto auto" interaction-prompt="auto" loading="eager" reveal="auto"></model-viewer>
+</div>
+<div class="model-picker" aria-label="Select a 3D model">
+<button id="model-1" class="model-choice active" data-name="Running sneaker" data-type="FOOTWEAR / GLB" data-src="../assets/models/running-sneaker.glb" data-alt="Detailed 3D running sneaker"><b>01 / Running sneaker</b><small>Textured footwear model</small></button>
+<button id="model-2" class="model-choice" data-name="Portable speaker" data-type="ELECTRONICS / GLB" data-src="https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/BoomBox/glTF-Binary/BoomBox.glb" data-alt="3D portable boombox speaker"><b>02 / Portable speaker</b><small>Glowing front panel</small></button>
+<button id="model-3" class="model-choice" data-name="Avocado" data-type="FOOD / GLB" data-src="https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/Avocado/glTF-Binary/Avocado.glb" data-alt="3D cut avocado with pit"><b>03 / Avocado</b><small>Hand-painted textures</small></button>
+<button id="model-4" class="model-choice" data-name="Water bottle" data-type="LIFESTYLE / GLB" data-src="https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/WaterBottle/glTF-Binary/WaterBottle.glb" data-alt="3D metal water bottle"><b>04 / Water bottle</b><small>PBR material showcase</small></button>
+<button id="model-5" class="model-choice" data-name="Delivery truck" data-type="VEHICLE / GLB" data-src="https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/CesiumMilkTruck/glTF-Binary/CesiumMilkTruck.glb" data-alt="3D delivery milk truck"><b>05 / Delivery truck</b><small>Detailed vehicle model</small></button>
+<button id="model-6" class="model-choice" data-name="Toy car" data-type="VEHICLE / GLB" data-src="https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/ToyCar/glTF-Binary/ToyCar.glb" data-alt="3D toy car model"><b>06 / Toy car</b><small>Compact product model</small></button>
+</div>
+<div class="model-note">Models: Shopify / Khronos glTF Sample Assets. Sneaker is CC BY 4.0; speaker, avocado, water bottle and toy car are CC0; delivery truck is CC BY 4.0. <a href="https://github.com/KhronosGroup/glTF-Sample-Assets" target="_blank" rel="noopener">View model sources ↗</a></div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-head"><h2>T-shirt configurator</h2><p>Real garment asset · rotate and zoom</p></div>
+<div class="config-shell">
+<div class="product-top"><div class="live"><span class="dot"></span> REAL 3D GARMENT MODEL</div><div class="model-tag">CC0 / GLB / 1,012 TRIANGLES</div></div>
+<div class="tee-custom-layout">
+<div>
+<div class="model-stage tee-real-stage">
+<model-viewer id="teeViewer" src="https://cdn.3dassets.dev/assets/35447/v1/model.glb?v=1" alt="Customisable 3D T-shirt hanging naturally on a velvet clothes hanger" camera-controls auto-rotate rotation-per-second="14deg" shadow-intensity="1" exposure="1.15" environment-image="neutral" camera-orbit="0deg 75deg auto" field-of-view="28deg" min-camera-orbit="auto auto auto" max-camera-orbit="auto auto auto" interaction-prompt="auto" loading="eager" reveal="auto"></model-viewer>
+</div>
+<div class="model-note" id="teeModelStatus">Loading real CC0 garment… Drag to rotate and pinch / scroll to zoom. <a href="https://3dassets.dev/assets/clothing-rail-and-wardrobe-tshirt-on-hanger-c0e0e17d" target="_blank" rel="noopener">View original asset ↗</a></div>
+</div>
+<aside class="tee-custom-controls">
+<h3>Make it yours.</h3><p>Change the garment colour and build a print design.</p>
+<div class="field"><label>GARMENT COLOUR</label><div class="swatches" id="teeSwatches">
+<button class="swatch active" type="button" data-colour="#b86e55" aria-label="Terracotta" style="background:#b86e55"></button><button class="swatch" type="button" data-colour="#f0eee5" aria-label="Off white" style="background:#f0eee5"></button><button class="swatch" type="button" data-colour="#202326" aria-label="Black" style="background:#202326"></button><button class="swatch" type="button" data-colour="#526b91" aria-label="Navy blue" style="background:#526b91"></button><button class="swatch" type="button" data-colour="#73866b" aria-label="Sage green" style="background:#73866b"></button><button class="swatch" type="button" data-colour="#c9a64b" aria-label="Mustard" style="background:#c9a64b"></button>
+</div><span class="field-hint" id="teeColourName">Terracotta</span></div>
+<div class="field"><label>SIZE</label><div class="size-options" id="teeSizes"><button class="size-option" type="button">XS</button><button class="size-option" type="button">S</button><button class="size-option active" type="button">M</button><button class="size-option" type="button">L</button><button class="size-option" type="button">XL</button><button class="size-option" type="button">XXL</button></div><span class="field-hint">Size selection is saved with your exported design; the 3D asset keeps its original proportions.</span></div>
+<div class="field"><label>3D GARMENT MATERIAL</label><select class="control-select" id="teeMaterialSelect"><option value="">Detecting garment material…</option></select><span class="field-hint">Choose the shirt fabric material from the loaded GLB.</span></div>\n<div class="field"><label>PRINT TEXT</label><input class="control-input" id="teePrintText" maxlength="22" value="YOUR BRAND" placeholder="Enter your text"></div>
+<div class="inline-fields"><div class="field"><label>PRINT COLOUR</label><input class="color-input" id="teePrintColour" type="color" value="#f7f4e9"></div><div class="field"><label>PRINT STYLE</label><select class="control-select" id="teePrintStyle"><option value="bold">Bold</option><option value="minimal">Minimal</option><option value="outline">Outline</option></select></div></div>
+<div class="field"><label>PRINT PLACEMENT</label><select class="control-select" id="teePrintPlacement"><option value="center" selected>Center chest</option><option value="chest">Left chest</option><option value="back">Upper back</option></select></div>
+<div class="tee-preview"><div class="tee-preview-head">LIVE 3D UV TEXTURE · PRINT ARTWORK</div><canvas id="teeTexturePreview" width="1024" height="1024" style="display:block;width:100%;max-height:220px;object-fit:contain;background:#222"></canvas><div id="teeDesignPreview" style="display:none"></div></div>
+<div class="tee-actions"><button class="action" type="button" id="teeExport">Export PNG</button><button class="action secondary" type="button" id="teeReset">Reset design</button></div>
+<p class="field-hint">Colour is applied to the garment material when supported by the model. Print artwork is drawn into the selected GLB material’s UV texture and applied to the rotating 3D garment. UV layouts differ by model; choose the shirt fabric material if the automatic selection is wrong.</p>
+</aside>
+</div>
+</div>
+</section>
+</main>
+<footer class="footer"><span>DESIGNED & BUILT BY SAJJAN ALI</span><a href="../index.html#work">EXPLORE MORE WORK ↗</a></footer>
+</div>
+<script>
+(function(){
+const viewer=document.getElementById('productViewer');
+const loader=document.getElementById('modelLoader');
+const percent=document.getElementById('loaderPercent');
+const fill=document.getElementById('loaderFill');
+const label=document.getElementById('loaderLabel');
+const type=document.getElementById('modelType');
+let loadTimer;
+function showLoader(){loader.classList.remove('hide');percent.textContent='0%';fill.style.width='0%';label.textContent='LOADING 3D MODEL';}
+viewer.addEventListener('progress',function(e){const p=Math.round((e.detail.totalProgress||0)*100);percent.textContent=p+'%';fill.style.width=p+'%';});
+viewer.addEventListener('load',function(){viewer.updateFraming();percent.textContent='100%';fill.style.width='100%';label.textContent='MODEL READY';clearTimeout(loadTimer);loadTimer=setTimeout(function(){loader.classList.add('hide');},450);});
+viewer.addEventListener('error',function(){label.textContent='MODEL FAILED TO LOAD';percent.textContent='!';});
+let teeTimer=setTimeout(function(){if(!document.getElementById('teeViewer').loaded){document.getElementById('teeModelStatus').textContent='Model is taking too long to load. Check connection, then tap Reload model.';const b=document.createElement('button');b.textContent='Reload model';b.className='action';b.style.margin='10px 16px';b.onclick=function(){const tv=document.getElementById('teeViewer');tv.src='https://cdn.3dassets.dev/assets/35447/v1/model.glb?retry='+Date.now();document.getElementById('teeModelStatus').textContent='Retrying model load…';};document.querySelector('.tee-real-stage').appendChild(b);}},18000);
+document.getElementById('teeViewer').addEventListener('load',function(){clearTimeout(teeTimer);document.getElementById('teeModelStatus').textContent='3D model loaded successfully · CC0 licence · drag to rotate and zoom';});
+document.getElementById('teeViewer').addEventListener('error',function(){clearTimeout(teeTimer);document.getElementById('teeModelStatus').textContent='Could not load model from CDN. Tap Reload model or check network connection.';});
+document.querySelectorAll('.model-choice').forEach(function(btn){btn.addEventListener('click',function(){
+document.querySelectorAll('.model-choice').forEach(function(b){b.classList.remove('active');});btn.classList.add('active');
+showLoader();type.textContent=btn.dataset.type;viewer.alt=btn.dataset.alt;viewer.src=btn.dataset.src;viewer.cameraOrbit='35deg 70deg auto';
+});});
+var requestedModel=location.hash.match(/^#model-(\\d)$/);if(requestedModel){var target=document.getElementById('model-'+requestedModel[1]);if(target){target.click();setTimeout(function(){target.scrollIntoView({behavior:'smooth',block:'center'});},250);}}
+viewer.addEventListener('model-visibility',function(){});
+showLoader();
+})();
+
+
+(function(){
+var viewer=document.getElementById('teeViewer');if(!viewer)return;
+var colourNames={'#b86e55':'Terracotta','#f0eee5':'Off white','#202326':'Black','#526b91':'Navy blue','#73866b':'Sage green','#c9a64b':'Mustard'};
+var selectedColour='#b86e55',selectedSize='M',originalFactors=[],targetMaterial=null,originalTexture=null,canvasTexture=null,baseTextureImage=null,textureReady=false;
+var canvas=document.getElementById('teeTexturePreview'),ctx=canvas.getContext('2d'),materialSelect=document.getElementById('teeMaterialSelect');
+function hexRgb(hex){return [1,3,5].map(function(i){return parseInt(hex.slice(i,i+2),16)/255;});}
+function isGarmentMaterial(m){return /shirt|cloth|fabric|cotton|t.?shirt|garment|textile|body/i.test(m.name||'');}
+function setStatus(msg){document.getElementById('teeModelStatus').textContent=msg;}
+function selectMaterial(index){
+ if(!viewer.model)return;
+ var mats=viewer.model.materials||[];targetMaterial=mats[Number(index)]||null;
+ if(!targetMaterial)return;
+ var pbr=targetMaterial.pbrMetallicRoughness;
+ originalTexture=pbr.baseColorTexture&&pbr.baseColorTexture.texture||null;
+ textureReady=false;baseTextureImage=null;
+ if(originalTexture&&originalTexture.source&&originalTexture.source.createThumbnail){
+   originalTexture.source.createThumbnail(1024,1024).then(function(url){var img=new Image();img.onload=function(){baseTextureImage=img;textureReady=true;refreshTexture();};img.onerror=function(){textureReady=true;drawTexture();};img.src=url;}).catch(function(){textureReady=true;drawTexture();});
+ }else{textureReady=true;drawTexture();}
+ applyGarmentColour();
+ setStatus('3D fabric material selected: '+(targetMaterial.name||('Material '+index))+'. Print artwork is being applied to its UV texture.');
+}
+function populateMaterials(){
+ if(!viewer.model)return;
+ var mats=viewer.model.materials||[];materialSelect.innerHTML='';
+ mats.forEach(function(m,i){var opt=document.createElement('option');opt.value=i;opt.textContent=(m.name||('Material '+(i+1)))+' · '+(m.pbrMetallicRoughness.baseColorTexture?'textured':'solid');materialSelect.appendChild(opt);});
+ var pick=mats.findIndex(isGarmentMaterial);if(pick<0)pick=0;
+ materialSelect.value=String(pick);selectMaterial(pick);
+}
+function applyGarmentColour(){
+ if(!targetMaterial)return;
+ targetMaterial.pbrMetallicRoughness.setBaseColorFactor([1,1,1,1]);
+ refreshTexture();
+}
+function drawTexture(){
+ if(!targetMaterial||!textureReady)return;
+ ctx.clearRect(0,0,1024,1024);
+ if(baseTextureImage){ctx.drawImage(baseTextureImage,0,0,1024,1024);ctx.globalCompositeOperation='multiply';ctx.fillStyle=selectedColour;ctx.fillRect(0,0,1024,1024);ctx.globalCompositeOperation='source-over';}
+ else{ctx.fillStyle=selectedColour;ctx.fillRect(0,0,1024,1024);}
+ var raw=document.getElementById('teePrintText').value.trim()||'YOUR BRAND',place=document.getElementById('teePrintPlacement').value,ink=document.getElementById('teePrintColour').value,style=document.getElementById('teePrintStyle').value;
+ var x=place==='chest'?650:512,y=place==='back'?350:place==='center'?535:440;
+ ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=ink;ctx.strokeStyle=ink;
+ ctx.font=(style==='minimal'?'600':'900')+' 142px Arial,sans-serif';
+ if(style==='outline'){ctx.lineWidth=9;ctx.strokeText(raw,x,y,900);}else{ctx.fillText(raw,x,y,900);}
+ ctx.restore();
+ ctx.fillStyle='rgba(255,255,255,.45)';ctx.font='20px Arial';ctx.fillText('DESIGNED BY YOU',512,980);
+ if(canvasTexture&&canvasTexture.source&&canvasTexture.source.update)canvasTexture.source.update();
+}
+function setupCanvasTexture(){
+ if(!viewer.model||!targetMaterial)return;
+ try{
+  if(!canvasTexture)canvasTexture=viewer.createCanvasTexture();
+  var element=canvasTexture.source.element,tc=element.getContext('2d');
+  tc.clearRect(0,0,1024,1024);
+  if(baseTextureImage)tc.drawImage(baseTextureImage,0,0,1024,1024);
+  canvasTexture.source.update();
+  var channel=targetMaterial.pbrMetallicRoughness.baseColorTexture;
+  if(channel)channel.setTexture(canvasTexture);
+  else{
+    // A base-colour UV texture is created and attached to this garment material.
+    var p=targetMaterial.pbrMetallicRoughness;
+    var info=p.baseColorTexture;
+    if(info)info.setTexture(canvasTexture);
+  }
+ }catch(e){setStatus('This GLB material could not accept a live canvas texture in this browser.');}
+}
+function refreshTexture(){
+ if(!targetMaterial)return;
+ if(!canvasTexture){try{canvasTexture=viewer.createCanvasTexture();}catch(e){setStatus('Could not create the 3D canvas texture: '+e.message);return;}}
+ var el=canvasTexture.source.element;
+ // model-viewer creates a default 300x150 canvas; enlarge it before drawing the UV map.
+ if(el.width!==1024||el.height!==1024){el.width=1024;el.height=1024;}
+ var tc=el.getContext('2d');
+ tc.clearRect(0,0,1024,1024);
+ if(baseTextureImage){tc.drawImage(baseTextureImage,0,0,1024,1024);tc.globalCompositeOperation='multiply';tc.fillStyle=selectedColour;tc.fillRect(0,0,1024,1024);tc.globalCompositeOperation='source-over';}
+ else{tc.fillStyle=selectedColour;tc.fillRect(0,0,1024,1024);}
+ var raw=document.getElementById('teePrintText').value.trim()||'YOUR BRAND',place=document.getElementById('teePrintPlacement').value,ink=document.getElementById('teePrintColour').value,style=document.getElementById('teePrintStyle').value;
+ // The asset's UV islands do not sit at the centre of the 0-1 texture.
+ // Stamp a clear test print over the atlas so it intersects the shirt's actual UV islands.
+ tc.save();tc.textAlign='center';tc.textBaseline='middle';tc.fillStyle=ink;tc.strokeStyle=ink;
+ tc.font=(style==='minimal'?'600':'900')+' 88px Arial,sans-serif';
+ var positions=[[256,256],[768,256],[256,512],[512,512],[768,512],[256,768],[768,768]];
+ positions.forEach(function(pos){if(style==='outline'){tc.lineWidth=7;tc.strokeText(raw,pos[0],pos[1],470);}else{tc.fillText(raw,pos[0],pos[1],470);}});
+ tc.restore();
+ tc.fillStyle='rgba(255,255,255,.55)';tc.font='18px Arial';tc.textAlign='center';tc.fillText('CUSTOM PRINT',512,1000);
+ canvasTexture.source.update();
+ var pbr=targetMaterial.pbrMetallicRoughness;
+ try{pbr.baseColorTexture.setTexture(canvasTexture);}catch(e){setStatus('Could not attach the UV texture: '+e.message);return;}
+ setStatus('Live UV texture attached to '+(targetMaterial.name||'selected garment material')+'. Rotate the shirt to inspect the artwork.');
+ // Mirror the exact texture canvas in the UI.
+ ctx.clearRect(0,0,1024,1024);ctx.drawImage(el,0,0);
+}
+function previewSvg(){return '';}
+function renderPreview(){refreshTexture();}
+materialSelect.addEventListener('change',function(){selectMaterial(this.value);});
+document.querySelectorAll('#teeSwatches .swatch').forEach(function(btn){btn.addEventListener('click',function(){
+ document.querySelectorAll('#teeSwatches .swatch').forEach(function(b){b.classList.remove('active');});btn.classList.add('active');selectedColour=btn.dataset.colour;document.getElementById('teeColourName').textContent=colourNames[selectedColour]||selectedColour;applyGarmentColour();refreshTexture();
+});});
+document.querySelectorAll('#teeSizes .size-option').forEach(function(btn){btn.addEventListener('click',function(){
+ document.querySelectorAll('#teeSizes .size-option').forEach(function(b){b.classList.remove('active');});btn.classList.add('active');selectedSize=btn.textContent;
+});});
+['teePrintText','teePrintColour','teePrintStyle','teePrintPlacement'].forEach(function(id){document.getElementById(id).addEventListener('input',refreshTexture);document.getElementById(id).addEventListener('change',refreshTexture);});
+viewer.addEventListener('load',function(){originalFactors=[];populateMaterials();});
+document.getElementById('teeExport').addEventListener('click',function(){
+ var a=document.createElement('a');a.download='tshirt-uv-texture-'+selectedSize.toLowerCase()+'.png';a.href=canvas.toDataURL('image/png');a.click();
+});
+document.getElementById('teeReset').addEventListener('click',function(){
+ selectedColour='#b86e55';selectedSize='M';
+ document.querySelectorAll('#teeSwatches .swatch').forEach(function(b){b.classList.toggle('active',b.dataset.colour===selectedColour);});
+ document.querySelectorAll('#teeSizes .size-option').forEach(function(b){b.classList.toggle('active',b.textContent==='M');});
+ document.getElementById('teeColourName').textContent='Terracotta';document.getElementById('teePrintText').value='YOUR BRAND';document.getElementById('teePrintColour').value='#f7f4e9';document.getElementById('teePrintStyle').value='bold';document.getElementById('teePrintPlacement').value='chest';
+ if(targetMaterial&&originalFactors.length){originalFactors.forEach(function(x){x.m.pbrMetallicRoughness.setBaseColorFactor(x.factor);});}
+ applyGarmentColour();refreshTexture();
+});
+})();
+
+</script>
+</body>
+</html>

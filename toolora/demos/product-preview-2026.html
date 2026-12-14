@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10140e">
+<title>3D Sneaker Studio | Sajjan Ali</title>
+<meta name="description" content="Interactive, textured 3D running sneaker model with orbit, zoom and inspection controls.">
+<style>
+:root{--bg:#10140e;--panel:#191f16;--line:#303b29;--muted:#aab39f;--lime:#c9f36a;--white:#f4f6ee}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{width:min(1160px,100%);margin:auto;padding:22px 24px 32px}.top{display:flex;justify-content:space-between;align-items:center;padding:5px 0 18px;border-bottom:1px solid #ffffff12}
+.back{font-size:11px;color:#d7e5c7;letter-spacing:.8px;text-decoration:none}.brand{font-size:10px;letter-spacing:2px;color:var(--lime);font-weight:800}
+.eyebrow{margin:30px 0 8px;color:var(--lime);font-size:10px;font-weight:800;letter-spacing:2.5px}h1{font-size:clamp(34px,6vw,56px);line-height:1.02;letter-spacing:-2px;margin:0}h1 span{color:var(--lime)}
+.intro{color:var(--muted);max-width:700px;margin:12px 0 0;font-size:14px}
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.65fr);gap:16px;margin-top:26px}
+.viewer,.info{border:1px solid var(--line);border-radius:19px;background:var(--panel);overflow:hidden}
+.viewer-head{height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 17px;border-bottom:1px solid #ffffff10}
+.live{display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:1.5px;font-weight:800}.dot{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px #c9f36a99}
+.model-tag{font-size:10px;color:#899582;letter-spacing:1px}
+.frame{position:relative;width:100%;aspect-ratio:1.25;background:#202a1b}
+.frame model-viewer{position:absolute;inset:0;width:100%;height:100%;display:block;background:radial-gradient(ellipse at 50% 45%,#46543a 0%,#202a1b 75%);--poster-color:transparent}
+.load-screen{position:absolute;z-index:5;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;text-align:center;background:rgba(8,10,8,.96);transition:opacity .35s ease,visibility .35s ease}
+.load-screen.done{opacity:0;visibility:hidden;pointer-events:none}.load-spinner{width:44px;height:44px;border:4px solid rgba(255,255,255,.28);border-top-color:#fff;border-right-color:#fff;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}.load-title{font-size:14px;font-weight:800;letter-spacing:2px;color:#fff}.load-percent{font-size:36px;line-height:1;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}.load-track{width:min(280px,76%);height:8px;border-radius:20px;background:rgba(255,255,255,.3);overflow:hidden;border:1px solid rgba(255,255,255,.65)}.load-fill{height:100%;width:0;background:#fff;border-radius:20px;transition:width .18s ease}.load-hint{font-size:11px;color:#fff;letter-spacing:.5px}
+.viewer-foot{display:flex;justify-content:space-between;gap:10px;padding:12px 16px;border-top:1px solid #ffffff10;color:#899582;font-size:10px;letter-spacing:.6px}.viewer-foot strong{color:#d6e7c0}
+.info{padding:22px}.kicker{font-size:10px;color:var(--lime);font-weight:800;letter-spacing:2px;margin-bottom:7px}h2{font-size:20px;margin:0 0 8px}.info p{font-size:12px;color:var(--muted);margin:0 0 18px}
+.spec{padding:14px 0;border-top:1px solid #ffffff12}.spec b{display:block;font-size:10px;letter-spacing:1.3px;color:#e5ecd9;margin-bottom:5px}.spec span{font-size:12px;color:var(--muted)}
+.credit{display:inline-block;margin-top:8px;color:var(--lime);font-size:11px;text-decoration:none}
+.footer{display:flex;justify-content:space-between;gap:12px;margin-top:20px;color:#788370;font-size:10px;letter-spacing:.6px}.footer a{color:var(--lime);text-decoration:none}
+@media(max-width:760px){.wrap{padding:16px 13px 24px}.brand{font-size:9px;letter-spacing:1px}.eyebrow{margin-top:25px}h1{font-size:clamp(34px,10vw,47px)}.layout{grid-template-columns:1fr;gap:12px;margin-top:19px}.frame{aspect-ratio:1/1.05}.viewer,.info{border-radius:15px}.info{padding:18px}.footer{font-size:9px}}
+</style>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer/dist/model-viewer.min.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="back" href="../index.html">← &nbsp; BACK TO PORTFOLIO</a><div class="brand">SAJJAN ALI &nbsp;·&nbsp; DIGITAL CRAFT</div></header>
+<main>
+<div class="eyebrow">INTERACTIVE 3D PRODUCT VIEWER &nbsp; / &nbsp; 002</div>
+<h1>Sneaker <span>Studio.</span></h1>
+<p class="intro">Inspect a detailed, textured running-shoe model in a real-time 3D viewer. Orbit, zoom, change viewing modes and explore the model from every angle.</p>
+<div class="layout">
+<section class="viewer" aria-label="Interactive 3D running sneaker model">
+<div class="viewer-head"><div class="live"><span class="dot"></span> LIVE 3D MODEL</div><div class="model-tag">GLB / CC BY 4.0</div></div>
+<div class="frame">
+<div class="load-screen" id="modelLoader" role="status" aria-live="polite"><div class="load-spinner"></div><div class="load-title">LOADING 3D MODEL</div><div class="load-percent" id="loadPercent">0%</div><div class="load-track"><div class="load-fill" id="loadFill"></div></div><div class="load-hint" id="loadHint">Downloading model and textures…</div></div>
+<model-viewer src="../assets/models/running-sneaker.glb" alt="Detailed 3D sneaker model" camera-controls auto-rotate rotation-per-second="18deg" shadow-intensity="1" exposure="1.15" environment-image="neutral" camera-orbit="35deg 70deg 0.95m" field-of-view="28deg" min-camera-orbit="auto auto 0.55m" max-camera-orbit="auto auto 2.4m" interaction-prompt="auto" loading="eager" reveal="auto"></model-viewer>
+</div>
+<div class="viewer-foot"><span><strong>REAL MODEL</strong> &nbsp;·&nbsp; PBR MATERIALS</span><span>DRAG · ZOOM · INSPECT</span></div>
+</section>
+<aside class="info">
+<div class="kicker">MODEL DETAILS</div><h2>Running sneaker.</h2>
+<p>A detailed shoe model from the Khronos glTF Sample Assets collection, used to demonstrate real-time product viewing and material rendering.</p>
+<div class="spec"><b>UPPER</b><span>Detailed shoe geometry and material variants from the Shopify MaterialsVariantsShoe sample asset.</span></div>
+<div class="spec"><b>CONSTRUCTION</b><span>Flat laces, mesh tongue, EVA foam midsole and black rubber outsole with flex grooves.</span></div>
+<div class="spec"><b>INTERACTION</b><span>Drag to orbit. Pinch or scroll to zoom. The model is served from GitHub raw hosting to avoid the previous Innerscene file-host CORS issue.</span></div>
+<div class="spec"><b>ASSET LICENSE</b><span>CC BY 4.0 — attribution required. Source: Shopify / Khronos glTF Sample Assets.</span><br><a class="credit" href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/MaterialsVariantsShoe" target="_blank" rel="noopener">MODEL SOURCE & ATTRIBUTION ↗</a></div>
+</aside>
+</div>
+</main>
+<script>
+(()=>{const v=document.querySelector('model-viewer'),screen=document.getElementById('modelLoader'),pct=document.getElementById('loadPercent'),bar=document.getElementById('loadFill'),hint=document.getElementById('loadHint');if(!v||!screen)return;let done=false;v.addEventListener('progress',e=>{if(done)return;const n=Math.max(0,Math.min(1,Number(e.detail?.totalProgress)||0));const p=Math.round(n*100);pct.textContent=p+'%';bar.style.width=p+'%';hint.textContent=p>=100?'Preparing 3D view…':'Downloading model and textures…';});v.addEventListener('load',()=>{done=true;pct.textContent='100%';bar.style.width='100%';hint.textContent='Model ready';setTimeout(()=>screen.classList.add('done'),500);});v.addEventListener('error',()=>{hint.textContent='Model failed to load. Refresh to retry.';pct.textContent='!';});})();
+</script>
+<footer class="footer"><span>DESIGNED & BUILT BY SAJJAN ALI</span><a href="../index.html#work">EXPLORE MORE WORK ↗</a></footer>
+</div>
+</body>
+</html>

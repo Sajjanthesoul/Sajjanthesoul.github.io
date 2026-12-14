@@ -1,0 +1,95 @@
+{
+  "name": "Toolora Image Studio — Image Editor & Drawing App",
+  "short_name": "Toolora Image Studio",
+  "description": "Free image editor and drawing app with layers, masks, selections, retouching tools, photo adjustments and filters. Everything runs on your device.",
+  "id": "/tools/paint-studio/",
+  "start_url": "./editor/",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a0b0f",
+  "theme_color": "#6f7dff",
+  "orientation": "any",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "New canvas",
+      "url": "./editor/?task=paint",
+      "icons": [
+        {
+          "src": "./icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Crop an image",
+      "url": "./editor/?task=crop",
+      "icons": [
+        {
+          "src": "./icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    }
+  ],
+  "file_handlers": [
+    {
+      "action": "./editor/",
+      "accept": {
+        "image/png": [
+          ".png"
+        ],
+        "image/jpeg": [
+          ".jpg",
+          ".jpeg"
+        ],
+        "image/webp": [
+          ".webp"
+        ],
+        "image/gif": [
+          ".gif"
+        ],
+        "image/avif": [
+          ".avif"
+        ],
+        "image/bmp": [
+          ".bmp"
+        ],
+        "image/svg+xml": [
+          ".svg"
+        ],
+        "image/heic": [
+          ".heic"
+        ],
+        "image/heif": [
+          ".heif"
+        ],
+        "image/vnd.adobe.photoshop": [
+          ".psd"
+        ],
+        "application/x-paint-studio": [
+          ".paint"
+        ]
+      }
+    }
+  ],
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  },
+  "categories": [
+    "graphics",
+    "photo",
+    "productivity",
+    "utilities"
+  ]
+}
